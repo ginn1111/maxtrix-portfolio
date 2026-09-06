@@ -86,7 +86,7 @@ export function Sidebar() {
           <div>
             <Link
               href="/"
-              className="font-heading text-headline-lg font-bold text-primary-fixed-dim drop-shadow-[0_0_8px_var(--c-success)]"
+              className="font-heading text-headline-lg font-bold text-primary-fixed-dim drop-shadow-[0_0_8px_var(--c-success)] font-mono"
             >
               <DigitalFlicker>
                 <ScrambleText text="GIN.v0.3.2026" isHover={false} />

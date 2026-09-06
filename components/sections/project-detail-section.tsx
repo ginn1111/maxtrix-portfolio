@@ -103,7 +103,7 @@ export function ProjectDetailSection() {
             size={16}
             className="group-hover:-translate-x-1 transition-transform"
           />
-          BACK_TO_GALLERY
+          BACK_TO_PROJECTS
         </Link>
 
         {/* Project ID Header */}
@@ -145,7 +145,7 @@ export function ProjectDetailSection() {
         {/* TECH_STACK */}
         <section className="mb-8">
           <div className="text-label-md font-mono text-primary-fixed-dim mb-4">
-            TECH_STACK:
+            TECH_STACKS:
           </div>
           <div className="flex flex-wrap gap-3">
             {project.tags.map((tag) => (

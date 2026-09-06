@@ -6,65 +6,68 @@ import { DigitalFlicker } from "../ui/glitch-text";
 
 const EXPERIENCES = [
   {
-    role: "FrontEnd Developer",
-    type: "FULLTIME",
+    role: "Full-Stack Developer",
+    type: "FULL-TIME",
     period: "10/2025 - Present",
     startDate: new Date("2025-10-01"),
     endDate: new Date(),
     company: "AIOZ Network",
-    domain: "web3, wallet, live-streaming",
+    domain: "Web3, wallet, live streaming, geospatial, AI agent",
     description:
-      "Built Web3 live-streaming platform with Turborepo, Next.js, Shaka Player on Vercel/Cloudflare. Integrated multi-chain wallet (Keplr) for blockchain features. Developed global map monitoring app with geospatial visualization. Optimized Lighthouse metrics (INP, TBT -2s). Collaborated with designers on UI/UX, reviewed PRs, and contributed to technical sharing sessions.",
+      "Built a Web3 live-streaming platform with Turborepo, Next.js, and Shaka Player, deployed on Vercel and Cloudflare. Integrated the Keplr multi-chain wallet to support blockchain features. Developed a global map-monitoring app with geospatial visualization. Built a multipart video-upload and highlight-detection service. Improved Lighthouse metrics, including reducing TBT by 2 seconds. Collaborated with designers on UI/UX, reviewed PRs, and contributed to technical knowledge-sharing sessions.",
     tech: [
-      "Claude/Codex",
-      "Turbo repo",
+      "AI Agent",
+      "Turborepo",
       "Git submodule",
       "Next.js",
       "Shaka (media player for HLS, DASH)",
       "TypeScript",
       "React",
       "Tailwind CSS",
+      "Echo",
+      "Pydantic AI",
+      "FastAPI",
     ],
   },
   {
-    role: "FrontEnd Developer",
-    type: "FULLTIME",
+    role: "Frontend Developer",
+    type: "FULL-TIME",
     period: "08/2024 - 09/2025",
     startDate: new Date("2024-08-01"),
     endDate: new Date("2025-09-01"),
     company: "YRISM VN COMPANY LIMITED",
-    domain: "marketplace, seo, e-commerce",
+    domain: "marketplace, SEO, e-commerce",
     description:
-      "Built marketplace platform from scratch; developed responsive UI/UX across devices. Collaborated with backend to design APIs, worked with designers for usability, and built reusable components (post creation, comments, reactions). Applied SSR, streaming, lazy loading, and SEO optimization.",
+      "Built a marketplace platform from scratch and developed a responsive UI/UX across devices. Collaborated with backend engineers to design APIs, worked with designers to improve usability, and built reusable components for post creation, comments, and reactions. Applied SSR, streaming, lazy loading, and SEO optimization.",
     tech: [
-      "ReactJS",
-      "NextJS",
+      "React",
+      "Next.js",
       "Redux Toolkit",
       "RTK Query",
       "TypeScript",
-      "TailwindCSS",
+      "Tailwind CSS",
       "SCSS",
       "Ant Design",
     ],
   },
   {
-    role: "FrontEnd Developer",
-    type: "FULLTIME",
+    role: "Frontend Developer",
+    type: "FULL-TIME",
     period: "03/2023 - 07/2024",
     startDate: new Date("2023-03-01"),
     endDate: new Date("2024-07-01"),
     company: "PAYME TECHNOLOGY CORPORATION",
     domain: "finance, enterprise",
     description:
-      "Developed and maintained web apps for large-scale finance ecosystem across 5+ projects (3 existing, 2 new). Built complex dynamic forms for user management and data handling. Refactored legacy logic into reusable hooks, proposed GraphQL type definition solution reducing TS redundancy, and collaborated with backend for optimal API structures. Worked in agile teams using Jira, Git, and CI/CD.",
+      "Developed and maintained web apps for a large-scale financial ecosystem across five projects: three existing and two new. Built complex dynamic forms for user management and data handling. Refactored legacy logic into reusable hooks, proposed a GraphQL type-definition approach that reduced TypeScript redundancy, and collaborated with backend engineers to design effective API structures. Worked in Agile teams using Jira, Git, and CI/CD.",
     tech: [
-      "ReactJS",
-      "NextJS",
+      "React",
+      "Next.js",
       "Redux",
       "Redux Saga",
       "React Query",
       "TypeScript",
-      "TailwindCSS",
+      "Tailwind CSS",
       "Ant Design",
       "GraphQL",
     ],
@@ -79,15 +82,15 @@ const EXPERIENCES = [
     company: "Canalis Club",
     domain: "mobile, loyalty, maps",
     description:
-      "Developed cross-platform news and loyalty app for Canalis Club, allowing customers to accumulate points, access discounts, and receive event notifications. Implemented social login (Google, Apple) and customized authentication flow. Integrated Firebase Cloud Messaging for push notifications. Built custom map marker feature to display club locations. Implemented multi-language support (Vietnamese and English). Built web-based admin panel to manage users, promotions, and notifications.",
+      "Developed a cross-platform news and loyalty app for Canalis Club, enabling customers to earn points, access discounts, and receive event notifications. Implemented Google and Apple social login with a custom authentication flow. Integrated Firebase Cloud Messaging for push notifications. Built a custom map-marker feature to display club locations. Added multilingual support in Vietnamese and English. Built a web-based admin panel to manage users, promotions, and notifications.",
     tech: [
       "React Native",
-      "ReactJS",
+      "React",
       "React Router DOM",
       "Zustand",
       "Redux",
       "TypeScript",
-      "TailwindCSS",
+      "Tailwind CSS",
       "Native Base",
       "Shadcn UI",
       "Firebase",
@@ -201,7 +204,7 @@ export function ExperiencesSection() {
                   <p className="font-mono text-label-sm text-on-surface-variant mt-1">
                     {exp.company}
                   </p>
-                  <span className="text-sm text-primary-fixed-dim">
+                  <span className="font-mono text-sm text-primary-fixed-dim">
                     [{exp.domain}]
                   </span>
                 </div>

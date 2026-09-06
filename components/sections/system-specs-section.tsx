@@ -289,7 +289,7 @@ export function SystemSpecsSection() {
 
           <div className="flex flex-wrap gap-3">
             <Badge variant="tech">
-              <DigitalFlicker>AI Agents</DigitalFlicker>
+              <DigitalFlicker>AI Agent</DigitalFlicker>
             </Badge>
             <Badge variant="tech">
               <DigitalFlicker>Hermes</DigitalFlicker>

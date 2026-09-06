@@ -3,9 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "matrGINx — operator layer for ginn1111",
-  description:
-    "matrGINx — the matrix-themed operator interface layer built by GIN on the ginn1111 command substrate. Node fleet, command dispatch, system logs, ready for input.",
+  title: "GIN — operator layer for ginn1111",
+  description: "The portfolio of Pham (Gin) Van Thuan",
 };
 
 export default function RootLayout({
