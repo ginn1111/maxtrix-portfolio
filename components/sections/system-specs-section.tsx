@@ -106,9 +106,10 @@ export function SystemSpecsSection() {
             <DigitalFlicker className="absolute inset-0">
               <Image
                 fill
-                src="https://avatars.githubusercontent.com/u/67890264?s=400&u=01382fab2302541acb3a0ef0fe65576641bc70f5&v=4"
-                alt="avatar"
-                className="grayscale-100 brightness-75 contrast-90"
+                src="/images/avatar.png"
+                alt="Portrait of Gin"
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover grayscale-100 brightness-75 contrast-90"
               />
             </DigitalFlicker>
             {/* Bottom label with glow */}

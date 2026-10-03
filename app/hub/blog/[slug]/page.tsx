@@ -18,5 +18,9 @@ export default async function BlogDetailPage({
     notFound();
   }
 
-  return <BlogArticle post={post} />;
+  return (
+    <div className="reading-layout mx-auto grid w-full max-w-container-max grid-cols-1 gap-10 px-5 py-8 lg:grid-cols-[minmax(0,720px)_240px] lg:justify-center">
+      <BlogArticle post={post} />
+    </div>
+  );
 }

@@ -38,7 +38,7 @@ export function ScrambleText({
       gsapRef.current = gsap.default;
       runScramble();
     })();
-  }, []);
+  }, [runScramble]);
 
   return (
     <span

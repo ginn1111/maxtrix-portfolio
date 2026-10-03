@@ -37,14 +37,12 @@ export const NAV_ITEMS: NavItem[] = [
     icon: "format_quote",
     scrambleText: "FEEDBACK_DATA",
   },
-  /* Hub hidden until feature is ready.
   {
     href: "/hub",
     label: "HUB",
     icon: "menu_book",
     scrambleText: "DATA_LOGS",
   },
-  */
   {
     href: "/contact",
     label: "CONTACT",
