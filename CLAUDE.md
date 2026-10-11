@@ -64,3 +64,17 @@ import { cn } from "@/lib/utils"
 - Monospace aesthetic throughout
 - Dark theme only
 - Use Lucide icons with default sizing
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repository's GitHub Issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Triage uses five canonical labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Domain docs use a single-context layout. See `docs/agents/domain.md`.
