@@ -85,3 +85,71 @@ export const BOARD_SNAPSHOT = {
     "◻ t_f4d0a613  todo      ginb  WF-3 — Hard limits, motion, and responsive finish",
   ],
 };
+
+// Per-phase duty, same order as PHASES. "—" = not owned in that phase.
+export const OWNERSHIP = {
+  human: ["frame", "approve", "—", "merge"],
+  agent: ["research", "draft", "build", "—"],
+};
+
+export type Layer = {
+  id: string;
+  label: string;
+  detail: string;
+  active: string[]; // Phase ids where this layer is in play
+  children?: Layer[];
+};
+
+const ALL = ["discovery", "shaping", "execution", "decision"];
+
+// Nesting mirrors real containment (docs/specs/WF-2.md B3).
+export const BOUNDARY: Layer[] = [
+  {
+    id: "human",
+    label: "HUMAN",
+    detail: "gin",
+    active: ["discovery", "shaping", "decision"],
+  },
+  {
+    id: "workspace",
+    label: "WORKSPACE",
+    detail: "herdr",
+    active: ALL,
+    children: [
+      {
+        id: "orchestration",
+        label: "ORCHESTRATION",
+        detail:
+          "Hermes Agent · profiles gintary, ginb · Kanban · cron · memory",
+        active: ["discovery", "shaping", "execution"],
+        children: [
+          {
+            id: "harness",
+            label: "HARNESS",
+            detail:
+              "gin-harness · ginflow skill, ginflow-gate, routing core, skills",
+            active: ["shaping", "execution", "decision"],
+          },
+          {
+            id: "workers",
+            label: "WORKERS",
+            detail: "Hermes Kanban workers · one per card · isolated worktree",
+            active: ["execution"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "context",
+    label: "CONTEXT",
+    detail: "CodeGraph, drawio MCP, Open Design, Notion, NotebookLM, 9router",
+    active: ["discovery", "shaping"],
+  },
+  {
+    id: "target",
+    label: "TARGET",
+    detail: "repo + GitHub",
+    active: ["execution", "decision"],
+  },
+];

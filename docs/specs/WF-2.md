@@ -1,5 +1,5 @@
 ---
-status: approved
+status: completed
 scope: ownership figure and system boundary
 owner: gin
 ---

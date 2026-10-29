@@ -1,7 +1,49 @@
 "use client";
 
-import { BOARD_SNAPSHOT, PHASES } from "@/data/workflow";
+import {
+  BOARD_SNAPSHOT,
+  BOUNDARY,
+  OWNERSHIP,
+  PHASES,
+  type Layer,
+} from "@/data/workflow";
 import { useRef, useState } from "react";
+
+const CELL = 10;
+
+function BoundaryList({
+  layers,
+  phaseId,
+}: {
+  layers: Layer[];
+  phaseId: string;
+}) {
+  return (
+    <ul className="space-y-2">
+      {layers.map((l) => {
+        const on = l.active.includes(phaseId);
+        return (
+          <li
+            key={l.id}
+            aria-current={on ? "true" : undefined}
+            className={`border p-3 ${on ? "border-primary-fixed-dim" : "border-outline-variant"}`}
+          >
+            <p
+              className={`font-mono text-code-sm ${on ? "text-primary-fixed-dim" : "text-on-surface-variant opacity-60"}`}
+            >
+              {l.label} {l.detail}
+            </p>
+            {l.children && (
+              <div className="mt-2">
+                <BoundaryList layers={l.children} phaseId={phaseId} />
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function WorkflowSection() {
   const [selected, setSelected] = useState(0);
@@ -127,6 +169,64 @@ export function WorkflowSection() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="wf-owner" className="mt-16">
+        <h2 id="wf-owner" className="text-2xl font-bold mb-2">
+          Who owns each phase
+        </h2>
+        <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+          02 / OWNERSHIP
+        </p>
+        <figure className="border border-outline-variant bg-surface p-4">
+          <pre
+            aria-hidden="true"
+            className="font-mono text-code-sm overflow-x-auto"
+          >
+            {[
+              { name: "", cells: PHASES.map((p) => p.label) },
+              { name: "human", cells: OWNERSHIP.human },
+              { name: "agent", cells: OWNERSHIP.agent },
+              {
+                name: "",
+                cells: PHASES.map((_, i) => (i === selected ? "▲" : "")),
+              },
+            ].map((row, r) => (
+              <span key={r} className="block">
+                {row.name.padEnd(7)}
+                {row.cells.map((c, i) => (
+                  <span
+                    key={i}
+                    data-testid={
+                      r === 3 && i === selected ? "owner-marker" : undefined
+                    }
+                    className={
+                      i === selected
+                        ? "text-primary-fixed-dim"
+                        : "text-on-surface-variant"
+                    }
+                  >
+                    {c.padEnd(CELL)}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </pre>
+          <figcaption className="font-mono text-code-sm text-on-surface-variant mt-3">
+            Selected: {phase.label}. Human: {OWNERSHIP.human[selected]}. Agent:{" "}
+            {OWNERSHIP.agent[selected]}. (— = not owned in this phase.)
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="wf-boundary" className="mt-16">
+        <h2 id="wf-boundary" className="text-2xl font-bold mb-2">
+          System boundary
+        </h2>
+        <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+          03 / BOUNDARY · lit = in play during {phase.label}
+        </p>
+        <BoundaryList layers={BOUNDARY} phaseId={phase.id} />
       </section>
     </div>
   );
