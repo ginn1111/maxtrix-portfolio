@@ -153,3 +153,31 @@ export const BOUNDARY: Layer[] = [
     active: ["execution", "decision"],
   },
 ];
+
+export type Limit = { label: string; rule: string; mechanism: string };
+
+// Each limit names the real mechanism that enforces it.
+export const LIMITS: Limit[] = [
+  {
+    label: "NO PUSH",
+    rule: "No git push to remote",
+    mechanism:
+      "Agent profile forbids remote push; gin merges by hand after approved_for_mr",
+  },
+  {
+    label: "NO SECRETS",
+    rule: "No secrets or .env access",
+    mechanism: "AGENTS.md forbids editing .env* and credentials",
+  },
+  {
+    label: "EVIDENCE REQUIRED",
+    rule: "Completion blocked without fresh verification evidence",
+    mechanism:
+      "ginflow-gate rejects kanban_complete without evidence or on drift",
+  },
+  {
+    label: "ONE CARD",
+    rule: "One active card per workspace",
+    mechanism: "Execution cards run in isolated worktrees (wt/<task-id>)",
+  },
+];

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: completed
 scope: hard limits, motion, and responsive finish execution
 owner: ginb
 ---
