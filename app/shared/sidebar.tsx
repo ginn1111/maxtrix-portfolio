@@ -32,6 +32,12 @@ export const NAV_ITEMS: NavItem[] = [
     scrambleText: "DATA_NODES",
   },
   {
+    href: "/workflow",
+    label: "WORKFLOW",
+    icon: "hub",
+    scrambleText: "AGENT_MESH",
+  },
+  {
     href: "/testimonials",
     label: "TESTIMONIALS",
     icon: "format_quote",
