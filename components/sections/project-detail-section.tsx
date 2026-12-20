@@ -6,21 +6,32 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Separator } from "@base-ui/react/separator";
 import { PROJECTS } from "@/data/projects";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Separator } from "@base-ui/react/separator";
+import type { Project } from "@/data/projects";
 import { Badge } from "../ui/badge";
 import { DigitalFlicker } from "../ui/glitch-text";
 import dayjs from "dayjs";
 
 const OPEN_LINK_TIMER_MS = 1500;
 
-export function ProjectDetailSection() {
-  const params = useParams();
+interface ProjectDetailSectionProps {
+  project: Project;
+  back: { href: string; label: string };
+  // Engagement rows shown above the description, e.g. role and period for a Case Study.
+  facts?: { label: string; value: string }[];
+}
+
+export function ProjectDetailSection({
+  project,
+  back,
+  facts = [],
+}: ProjectDetailSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isHoveringLink, setIsHoveringLink] = useState(false);
   const [linkProgress, setLinkProgress] = useState(0);
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const projectId = params?.id as string;
-  const project = PROJECTS.find((p) => p.id === projectId);
 
   useEffect(() => {
     const loadGSAP = async () => {
@@ -44,7 +55,7 @@ export function ProjectDetailSection() {
   }, []);
 
   useEffect(() => {
-    if (isHoveringLink && project?.link) {
+    if (isHoveringLink && project.link) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setLinkProgress(0);
       const step = 100 / (OPEN_LINK_TIMER_MS / 50);
@@ -65,45 +76,21 @@ export function ProjectDetailSection() {
     return () => {
       if (progressRef.current) clearInterval(progressRef.current);
     };
-  }, [isHoveringLink, project?.link]);
-
-  if (!project) {
-    return (
-      <div className="relative w-full">
-        <div className="max-w-container-max mx-auto w-full">
-          <div className="border border-outline-variant p-8 bg-surface-container-low text-center">
-            <h2 className="font-heading text-headline-lg text-primary-fixed-dim animate-flicker">
-              NODE_NOT_FOUND.sys
-            </h2>
-            <p className="text-on-surface-variant mt-4 font-mono">
-              Project ID: {projectId} | STATUS: UNKNOWN
-            </p>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 mt-6 text-primary-fixed-dim hover:text-primary transition-colors font-mono"
-            >
-              <ArrowLeft size={16} />
-              RETURN_TO_GALLERY
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  }, [isHoveringLink, project.link]);
 
   return (
     <div className="relative w-full px-5" ref={sectionRef}>
       <div className="max-w-container-max mx-auto w-full">
         {/* Back Button */}
         <Link
-          href="/projects"
+          href={back.href}
           className="inline-flex items-center gap-2 text-primary-fixed-dim hover:text-primary transition-colors font-mono mb-4 group"
         >
           <ArrowLeft
             size={16}
             className="group-hover:-translate-x-1 transition-transform"
           />
-          BACK_TO_PROJECTS
+          {back.label}
         </Link>
 
         {/* Project ID Header */}
@@ -130,6 +117,23 @@ export function ProjectDetailSection() {
           <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary-fixed-dim opacity-50 z-10" />
           <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary-fixed-dim opacity-50 z-10" />
         </div>
+
+        {/* Engagement facts */}
+        {facts.length > 0 && (
+          <section className="mb-8 border border-outline-variant p-6 bg-surface-container-low space-y-3">
+            {facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="flex justify-between gap-4 font-mono text-label-sm"
+              >
+                <span className="text-on-surface-variant">{fact.label}:</span>
+                <span className="text-primary-fixed-dim text-end">
+                  {fact.value}
+                </span>
+              </div>
+            ))}
+          </section>
+        )}
 
         {/* Description / SYSTEM_LOG */}
         <section className="mb-8 border border-outline-variant p-6 bg-surface-container-low">

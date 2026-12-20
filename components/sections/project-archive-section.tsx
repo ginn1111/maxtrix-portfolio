@@ -7,10 +7,13 @@ import { useEffect, useRef } from "react";
 
 interface ProjectArchiveSectionProps {
   projects: Project[];
+  // Route prefix for detail links: "/projects" or "/case-studies".
+  basePath: string;
 }
 
 export function ProjectArchiveSection({
   projects,
+  basePath,
 }: ProjectArchiveSectionProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLAnchorElement[]>([]);
@@ -65,7 +68,7 @@ export function ProjectArchiveSection({
       >
         {projects.map((project, index) => (
           <Link
-            href={`/projects/${project.id}`}
+            href={`${basePath}/${project.id}`}
             key={project.id}
             ref={(el) => {
               if (el !== null) {

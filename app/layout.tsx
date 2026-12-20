@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GIN — operator layer for ginn1111",
-  description: "The portfolio of Pham (Gin) Van Thuan",
+  title: "GIN — fullstack developer for hire",
+  description:
+    "Pham (Gin) Van Thuan: fullstack developer who ships web and mobile products with AI agents in the daily workflow. Open for freelance work.",
 };
 
 export default function RootLayout({

@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { TerminalButton } from "@/components/terminal/terminal-button";
 import Link from "next/link";
 import { DigitalFlicker } from "../ui/glitch-text";
+import { CASE_STUDIES } from "@/data/case-studies";
+import { PROJECTS } from "@/data/projects";
 
 export function TerminalLandingSection() {
   const terminalRef = useRef<HTMLDivElement>(null);
@@ -106,7 +108,7 @@ export function TerminalLandingSection() {
               <div className="w-3 h-3 bg-primary-fixed-dim rounded-full opacity-10" />
             </div>
             <p className="font-mono text-primary-fixed-dim tracking-widest text-[10px]">
-              CPU_LOAD: 12% // UPTIME: 324:12:09
+              STATUS: OPEN_FOR_FREELANCE // MODE: AI_ASSISTED
             </p>
           </div>
 
@@ -115,10 +117,10 @@ export function TerminalLandingSection() {
               ref={heroTitleRef}
               className="font-heading text-headline-xl text-primary-fixed-dim text-glow uppercase leading-tight animate-flicker"
             >
-              <DigitalFlicker>INITIALIZING SYSTEM...</DigitalFlicker>
+              <DigitalFlicker>FULLSTACK DEVELOPER.</DigitalFlicker>
               <br />
               <DigitalFlicker>
-                <span className="text-primary-container">ACCESS GRANTED.</span>
+                <span className="text-primary-container">AVAILABLE FOR HIRE.</span>
               </DigitalFlicker>
             </h1>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -127,47 +129,60 @@ export function TerminalLandingSection() {
                   ref={heroBodyRef}
                   className="text-body-lg font-body text-on-surface-variant leading-relaxed"
                 >
-                  Welcome, Operator. GIN Portfolio is at your disposal. Navigate
-                  the node network to review current projects and system
-                  specifications.
+                  I&apos;m Gin. I design and ship web and mobile products end to
+                  end, from Web3 streaming to fintech dashboards, and AI agents
+                  are part of how I work every day. Review the case studies,
+                  then request a call.
                 </p>
                 <div className="space-y-1 font-mono text-on-surface-variant opacity-80 mt-8">
-                  <p>IP_SOURCE........127.0.0.1</p>
-                  <p>PROTOCOL.........DEEP_ENCRYPT_V4</p>
-                  <p>THREAT_LEVEL.....[ LOW ]</p>
+                  <p>STACK............REACT/NEXTJS/RN</p>
+                  <p>LANGUAGES........TS/JS/GO/PYTHON</p>
+                  <p>WORKFLOW.........[ AI_AGENTS ]</p>
                 </div>
               </div>
               <div className="lg:col-span-5 flex flex-col gap-4">
                 <Link
-                  href="/specs"
+                  href="/contact"
                   className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <TerminalButton
                     className="group w-full text-headline-md gap-0 h-min py-3"
                     variant="ghost"
                   >
-                    COMMAND: USER_SPECS
+                    COMMAND: REQUEST_CALL
+                    <div className="absolute bottom-0 left-0 h-1 bg-primary-container w-0 group-hover:w-full transition-all duration-300" />
+                  </TerminalButton>
+                </Link>
+                <Link
+                  href="/case-studies"
+                  className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <TerminalButton
+                    className="group w-full text-headline-md gap-0 h-min py-3"
+                    variant="ghost"
+                  >
+                    COMMAND: CASE_STUDIES
                     <div className="absolute bottom-0 left-0 h-1 bg-primary-container w-0 group-hover:w-full transition-all duration-300" />
                   </TerminalButton>
                 </Link>
                 <div className="p-4 border border-outline-variant bg-surface-container-lowest">
                   <p className="font-mono text-label-sm text-on-surface-variant mb-2">
-                    [ SYSTEM_ALERTS ]
+                    [ SYSTEM_INDEX ]
                   </p>
                   <ul className="font-mono text-primary-fixed-dim space-y-1">
                     <li className="flex items-center gap-2">
                       <span className="w-1 h-1 bg-primary-fixed-dim" />{" "}
-                      NODE_04_STABLE
+                      CASE_STUDIES: {CASE_STUDIES.length.toString().padStart(2, "0")}
                     </li>
                     <li className="flex items-center gap-2 text-secondary-container">
                       <DigitalFlicker>
                         <span className="w-1 h-1 bg-secondary-container" />{" "}
-                        MEMORY_LEAK_DETECTED
+                        FREELANCE_SLOT: OPEN
                       </DigitalFlicker>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-1 h-1 bg-primary-fixed-dim" />{" "}
-                      SYNC_COMPLETE_100%
+                      PROJECTS: {PROJECTS.length.toString().padStart(2, "0")}
                     </li>
                   </ul>
                 </div>
@@ -177,7 +192,7 @@ export function TerminalLandingSection() {
 
           <div className="mt-12 flex justify-end">
             <span className="font-mono text-label-sm text-on-surface-variant opacity-40">
-              ENCRYPTION_HASH: 0x8F2A...91C
+              GIN // PHAM VAN THUAN
             </span>
           </div>
         </div>
@@ -193,12 +208,13 @@ export function TerminalLandingSection() {
           }}
           className="border border-outline-variant p-4 bg-background/60"
         >
-          <p className="font-mono text-label-sm text-primary-fixed-dim mb-1">
-            [ DATA_STREAM_01 ]
-          </p>
-          <div className="h-1 bg-outline-variant w-full overflow-hidden">
-            <div className="h-full bg-primary-fixed-dim w-3/4 animate-pulse" />
-          </div>
+          <Link
+            href="/workflow"
+            className="block font-mono text-label-sm text-primary-fixed-dim mb-1 hover:text-primary"
+          >
+            [ WORKFLOW ] →
+          </Link>
+          <p className="font-mono text-on-surface-variant">AI_AGENTS_DAILY</p>
         </div>
         <div
           ref={(el) => {
@@ -208,12 +224,13 @@ export function TerminalLandingSection() {
           }}
           className="border border-outline-variant p-4 bg-background/60"
         >
-          <p className="font-mono text-label-sm text-primary-fixed-dim mb-1">
-            [ UPLINK_STATUS ]
-          </p>
-          <p className="font-mono text-on-surface-variant">
-            CONNECTED_TO_ORBITAL_7
-          </p>
+          <Link
+            href="/hub"
+            className="block font-mono text-label-sm text-primary-fixed-dim mb-1 hover:text-primary"
+          >
+            [ HUB ] →
+          </Link>
+          <p className="font-mono text-on-surface-variant">POSTS_AND_DISPATCHES</p>
         </div>
         <div
           ref={(el) => {
@@ -223,9 +240,12 @@ export function TerminalLandingSection() {
           }}
           className="border border-outline-variant p-4 bg-background/60 flex items-center justify-between"
         >
-          <p className="font-mono text-label-sm text-primary-fixed-dim">
-            [ SECURE ]
-          </p>
+          <Link
+            href="/testimonials"
+            className="font-mono text-label-sm text-primary-fixed-dim hover:text-primary"
+          >
+            [ TESTIMONIALS ] →
+          </Link>
           <svg
             className="size-5 text-primary-fixed-dim"
             viewBox="0 0 24 24"
