@@ -1,0 +1,273 @@
+"use client";
+
+import {
+  BOARD_SNAPSHOT,
+  BOUNDARY,
+  LIMITS,
+  OWNERSHIP,
+  PHASES,
+  type Layer,
+} from "@/data/workflow";
+import AnimatedContent from "@/components/ui/animated-content";
+import { useRef, useState } from "react";
+
+const CELL = 10;
+const FADE =
+  "[mask-image:linear-gradient(to_right,#000_calc(100%-24px),transparent)]";
+const REVEAL = { distance: 12, duration: 0.4, threshold: 0.1 } as const;
+
+function BoundaryList({
+  layers,
+  phaseId,
+}: {
+  layers: Layer[];
+  phaseId: string;
+}) {
+  return (
+    <ul className="space-y-2">
+      {layers.map((l) => {
+        const on = l.active.includes(phaseId);
+        return (
+          <li
+            key={l.id}
+            aria-current={on ? "true" : undefined}
+            className={`border p-3 break-words ${on ? "border-primary-fixed-dim" : "border-outline-variant"}`}
+          >
+            <p
+              className={`font-mono text-code-sm ${on ? "text-primary-fixed-dim" : "text-on-surface-variant opacity-60"}`}
+            >
+              {l.label} {l.detail}
+            </p>
+            {l.children && (
+              <div className="mt-2">
+                <BoundaryList layers={l.children} phaseId={phaseId} />
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function WorkflowSection() {
+  const [selected, setSelected] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const phase = PHASES[selected];
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    const n = PHASES.length;
+    const next =
+      e.key === "ArrowRight"
+        ? (selected + 1) % n
+        : e.key === "ArrowLeft"
+          ? (selected - 1 + n) % n
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? n - 1
+              : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setSelected(next);
+    tabs.current[next]?.focus();
+  }
+
+  return (
+    <div className="max-w-container-max mx-auto w-full px-5 pb-16">
+      <section aria-labelledby="wf-title" className="grid gap-8 lg:grid-cols-2">
+        <div className="min-w-0">
+          <p className="font-mono text-code-sm text-on-surface-variant mb-4">
+            00 / HERO
+          </p>
+          <h1 id="wf-title" className="text-4xl font-bold leading-tight">
+            <span className="text-on-background">How I ship with agents.</span>{" "}
+            <span className="text-on-surface-variant">
+              I own intent and every gate; Hermes runs the rest.
+            </span>
+          </h1>
+        </div>
+        <figure className="min-w-0 bg-background border border-outline-variant p-1">
+          <div className="bg-surface border border-outline-variant p-4">
+            <figcaption className="font-mono text-code-sm text-on-surface-variant mb-3">
+              SNAPSHOT {BOARD_SNAPSHOT.capturedAt} · board{" "}
+              {BOARD_SNAPSHOT.board} · $ {BOARD_SNAPSHOT.command}
+            </figcaption>
+            <pre className={`font-mono text-code-sm overflow-x-auto ${FADE}`}>
+              {BOARD_SNAPSHOT.lines.join("\n")}
+            </pre>
+          </div>
+        </figure>
+      </section>
+
+      <AnimatedContent {...REVEAL} className="mt-16">
+        <section aria-labelledby="wf-phases">
+          <div className="grid gap-4 lg:grid-cols-2 mb-6">
+            <h2 id="wf-phases" className="text-2xl font-bold">
+              Four phases, human gates
+            </h2>
+            <p className="text-on-surface-variant">
+              Each phase ends at a gate a human or a validator owns.
+            </p>
+          </div>
+          <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+            01 / PHASE_TRACK
+          </p>
+          <div className="border border-outline-variant">
+            <div
+              role="tablist"
+              aria-label="Workflow phases"
+              className="grid grid-cols-2 md:grid-cols-4 border-b border-outline-variant"
+              onKeyDown={onKeyDown}
+            >
+              {PHASES.map((p, i) => (
+                <button
+                  key={p.id}
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  id={`tab-${p.id}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={i === selected}
+                  aria-controls="phase-panel"
+                  tabIndex={i === selected ? 0 : -1}
+                  onClick={() => setSelected(i)}
+                  className={`min-h-11 px-4 py-3 text-left font-mono text-code-sm uppercase border-r border-outline-variant last:border-r-0 ${
+                    i === selected
+                      ? "bg-primary-container text-on-primary-container"
+                      : "text-on-surface-variant hover:text-primary-fixed"
+                  }`}
+                >
+                  {String(i + 1).padStart(2, "0")} {p.label}
+                </button>
+              ))}
+            </div>
+            <div
+              role="tabpanel"
+              id="phase-panel"
+              aria-labelledby={`tab-${phase.id}`}
+              className="p-5 min-h-80"
+            >
+              <div
+                key={phase.id}
+                className="space-y-5 transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none"
+              >
+                <p>
+                  <span className="font-mono text-code-sm text-on-surface-variant">
+                    OWNER: {phase.owner}
+                  </span>
+                  <br />
+                  {phase.summary}
+                </p>
+                <ol className="list-decimal pl-5 space-y-1">
+                  {phase.steps.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ol>
+                <p className="font-mono text-code-sm">
+                  <span className="text-on-surface-variant">SKILLS </span>
+                  {phase.skills.join(" · ")}
+                </p>
+                <ul className="font-mono text-code-sm">
+                  {phase.artifacts.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+                <p className="font-mono text-code-sm text-secondary border border-secondary px-3 py-2">
+                  GATE · {phase.gate}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </AnimatedContent>
+
+      <AnimatedContent {...REVEAL} className="mt-16">
+        <section aria-labelledby="wf-owner">
+          <h2 id="wf-owner" className="text-2xl font-bold mb-2">
+            Who owns each phase
+          </h2>
+          <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+            02 / OWNERSHIP
+          </p>
+          <figure className="border border-outline-variant bg-surface p-4">
+            <pre
+              aria-hidden="true"
+              className={`font-mono text-code-sm overflow-x-auto ${FADE}`}
+            >
+              {[
+                { name: "", cells: PHASES.map((p) => p.label) },
+                { name: "human", cells: OWNERSHIP.human },
+                { name: "agent", cells: OWNERSHIP.agent },
+                {
+                  name: "",
+                  cells: PHASES.map((_, i) => (i === selected ? "▲" : "")),
+                },
+              ].map((row, r) => (
+                <span key={r} className="block">
+                  {row.name.padEnd(7)}
+                  {row.cells.map((c, i) => (
+                    <span
+                      key={i}
+                      data-testid={
+                        r === 3 && i === selected ? "owner-marker" : undefined
+                      }
+                      className={
+                        i === selected
+                          ? "text-primary-fixed-dim"
+                          : "text-on-surface-variant"
+                      }
+                    >
+                      {c.padEnd(CELL)}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </pre>
+            <figcaption className="font-mono text-code-sm text-on-surface-variant mt-3">
+              Selected: {phase.label}. Human: {OWNERSHIP.human[selected]}.
+              Agent: {OWNERSHIP.agent[selected]}. (— = not owned in this phase.)
+            </figcaption>
+          </figure>
+        </section>
+      </AnimatedContent>
+
+      <AnimatedContent {...REVEAL} className="mt-16">
+        <section aria-labelledby="wf-boundary">
+          <h2 id="wf-boundary" className="text-2xl font-bold mb-2">
+            System boundary
+          </h2>
+          <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+            03 / BOUNDARY · lit = in play during {phase.label}
+          </p>
+          <BoundaryList layers={BOUNDARY} phaseId={phase.id} />
+        </section>
+      </AnimatedContent>
+
+      <AnimatedContent {...REVEAL} className="mt-16">
+        <section aria-labelledby="wf-limits">
+          <h2 id="wf-limits" className="text-2xl font-bold mb-2">
+            Hard limits
+          </h2>
+          <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+            04 / LIMITS
+          </p>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {LIMITS.map((l) => (
+              <li key={l.label} className="border border-outline-variant p-4">
+                <p className="font-mono text-code-sm text-secondary border border-secondary px-2 py-1 inline-block mb-3">
+                  {l.label}
+                </p>
+                <p className="font-bold">{l.rule}</p>
+                <p className="font-mono text-code-sm text-on-surface-variant mt-2 break-words">
+                  ENFORCED BY · {l.mechanism}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </AnimatedContent>
+    </div>
+  );
+}

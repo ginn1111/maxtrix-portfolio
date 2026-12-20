@@ -1,0 +1,699 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "EnvyCodeR Nerd Font Mono";
+  src: url("/fonts/envy-code-r-nerd-font-mono-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EnvyCodeR Nerd Font Mono";
+  src: url("/fonts/envy-code-r-nerd-font-mono-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EnvyCodeR Nerd Font Mono";
+  src: url("/fonts/envy-code-r-nerd-font-mono-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@utility container {
+  margin: auto;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0f160f;
+  --surface-low: #112615;
+  --surface: #112615;
+  --fg: #83f5c8;
+  --muted: #6ea098;
+  --border: #267d69;
+  --accent: #1ad6b0;
+  --accent-2: #18e000;
+  --accent-dim: #1ad6b066;
+  --accent-soft: #1ad6b044;
+  --accent-faint: #1ad6b01a;
+  --accent-wash: #1ad6b00a;
+  --public-bg: #18e0004d;
+  --public-fg: #18e000;
+  --public-border: #18e0007f;
+  --internal-bg: #d8a23a4d;
+  --internal-fg: #d8a23a;
+  --internal-border: #d8a23a7f;
+  --warn: #d8a23a;
+  /* Semantic roles (DESIGN.md §2) */
+  --c-bg: var(--bg);
+  --c-surface: var(--surface);
+  --c-text: var(--fg);
+  --c-text-muted: var(--muted);
+  --c-border: var(--border);
+  --c-action: var(--accent);
+  --c-success: var(--accent-2);
+  --c-warning: var(--warn);
+  --invert: #0f160f;
+  --on-action: var(--invert);
+  --c-action-fg: var(--invert);
+  --c-success-fg: var(--invert);
+  --c-warning-fg: var(--invert);
+  /* Spacing / layout (DESIGN.md §5 / §6) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --gutter: 8px;
+  --rail: 240px;
+  --maxw: 56rem;
+  --ctrl-h: 44px;
+  --font-family-heading:
+    "EnvyCodeR Nerd Font Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-family-body:
+    "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-family-mono:
+    "EnvyCodeR Nerd Font Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* On-palette light inversion (DESIGN.md §1 light kit) */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e8fbf3;
+  --surface-low: #d6f5e6;
+  --surface: #d6f5e6;
+  --fg: #0f160f;
+  --muted: #43685c;
+  --border: #2a6b5a;
+  --accent: #0e8a72;
+  --accent-2: #1f8a12;
+  --accent-dim: #0e8a7240;
+  --accent-soft: #0e8a7230;
+  --accent-faint: #0e8a721c;
+  --accent-wash: #0e8a720d;
+  --public-fg: #1f8a12;
+  --public-bg: #1f8a121f;
+  --public-border: #1f8a1280;
+  --internal-fg: #9c6a16;
+  --internal-bg: #9c6a161f;
+  --internal-border: #9c6a1680;
+  --warn: #9c6a16;
+  --invert: #e8fbf3;
+  --c-bg: var(--bg);
+  --c-surface: var(--surface);
+  --c-text: var(--fg);
+  --c-text-muted: var(--muted);
+  --c-border: var(--border);
+  --c-action: var(--accent);
+  --c-success: var(--accent-2);
+  --c-warning: var(--warn);
+  --on-action: var(--invert);
+  --c-action-fg: var(--fg);
+  --c-success-fg: var(--fg);
+  --c-warning-fg: var(--fg);
+}
+
+@theme {
+  --font-mono: "EnvyCodeR Nerd Font Mono", "SFMono-Regular", Menlo, monospace;
+  --color-primary: var(--c-action);
+  --color-primary-foreground: var(--on-action);
+  --color-primary-dim: var(--c-action);
+  --color-primary-muted: var(--c-text-muted);
+  --color-primary-fixed: var(--c-text);
+  --color-primary-fixed-dim: var(--c-action);
+  --color-primary-container: var(--c-action);
+  --color-on-primary-container: var(--on-action);
+  --color-secondary: var(--c-warning);
+  --color-secondary-foreground: var(--on-action);
+  --color-secondary-container: var(--c-warning);
+  --color-background: var(--c-bg);
+  --color-on-background: var(--c-text);
+  --color-surface: var(--c-surface);
+  --color-surface-container: var(--c-surface);
+  --color-surface-container-low: var(--c-surface);
+  --color-surface-container-lowest: var(--c-bg);
+  --color-surface-container-high: var(--c-surface);
+  --color-surface-container-highest: var(--c-surface);
+  --color-surface-bright: var(--c-surface);
+  --color-on-surface: var(--c-text);
+  --color-on-surface-variant: var(--c-text-muted);
+  --color-outline: var(--c-border);
+  --color-outline-variant: var(--c-border);
+  --color-surface-tint: var(--c-action);
+  --color-error: var(--c-warning);
+  --color-destructive: var(--c-warning);
+  --color-destructive-foreground: var(--on-action);
+  --color-ring: var(--c-action);
+  --color-input: var(--c-border);
+  --color-muted: var(--c-surface);
+  --color-muted-foreground: var(--c-text-muted);
+  --color-tertiary: var(--c-text);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-family-body);
+  overflow-x: hidden;
+}
+
+.uppercase {
+  font-weight: 700;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--c-action);
+  outline-offset: 2px;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+/* CRT Scanline Overlay via body::after */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Phosphor Glow */
+.glow {
+  text-shadow:
+    0 0 8px var(--accent),
+    0 0 2px var(--accent);
+}
+
+/* Dot leaders for data rows */
+.dot-leader::after {
+  content: " ";
+  flex: 1;
+  border-bottom: 1px dotted var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Glow effects — bound to registered accent only */
+.glow-sm {
+  box-shadow: 0 0 10px var(--c-success);
+}
+
+.glow-md {
+  box-shadow: 0 0 20px var(--c-success);
+}
+
+/* ===== FLICKER ANIMATIONS ===== */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  25% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.93;
+  }
+  35% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.92;
+  }
+  60% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.88;
+  }
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes flicker-logo {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  5% {
+    opacity: 0.6;
+    transform: translate(-2px, 1px);
+  }
+  10% {
+    opacity: 0.85;
+    transform: translate(1.5px, -1px);
+  }
+  15% {
+    opacity: 0.5;
+    transform: translate(-1.8px, 0.8px);
+  }
+  20% {
+    opacity: 0.8;
+    transform: translate(1.2px, -0.6px);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate(-0.5px, 0.3px);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  45% {
+    opacity: 0.7;
+    transform: translate(-1.5px, -0.8px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(1px, 0.5px);
+  }
+  55% {
+    opacity: 0.4;
+    transform: translate(-2px, 1.2px);
+  }
+  60% {
+    opacity: 0.85;
+    transform: translate(1.5px, -0.7px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  80% {
+    opacity: 0.6;
+    transform: translate(-1.8px, 0.6px);
+  }
+  85% {
+    opacity: 0.88;
+    transform: translate(1.2px, -1px);
+  }
+  90% {
+    opacity: 0.5;
+    transform: translate(-1.5px, 0.8px);
+  }
+  95% {
+    opacity: 0.92;
+    transform: translate(0.8px, -0.4px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pageScan {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.2;
+  }
+  95% {
+    opacity: 0.2;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+@keyframes pageScanSpecs {
+  0% {
+    top: -10%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.3;
+  }
+  92% {
+    opacity: 0.3;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+@keyframes scanlineMove {
+  0% {
+    top: -10%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+/* ===== UTILITIES ===== */
+@utility animate-flicker {
+  animation: flicker 6s linear infinite;
+}
+
+@utility animate-flicker-fast {
+  animation: flicker 6s linear infinite;
+}
+
+@utility animate-flicker-text {
+  animation: flicker 6s linear infinite;
+}
+
+@utility animate-flicker-logo {
+  animation: flicker-logo 6s linear infinite;
+}
+
+@utility animate-blink-block {
+  animation: blink 1s step-end infinite;
+}
+
+@utility animate-page-scan {
+  animation: pageScan 8s linear infinite;
+}
+
+@utility animate-page-scan-specs {
+  animation: pageScanSpecs 2s linear infinite;
+}
+
+@utility glow-sm {
+  box-shadow: 0 0 10px var(--c-success);
+}
+
+@utility glow-md {
+  box-shadow: 0 0 20px var(--c-success);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 8px var(--c-success);
+}
+
+@utility crosshair {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--border);
+}
+
+@utility crosshair-tl {
+  top: -4px;
+  left: -4px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+@utility crosshair-tr {
+  top: -4px;
+  right: -4px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+@utility crosshair-bl {
+  bottom: -4px;
+  left: -4px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+@utility crosshair-br {
+  bottom: -4px;
+  right: -4px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+@utility page-scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    var(--accent-2),
+    var(--accent),
+    transparent
+  );
+  box-shadow:
+    0 0 8px var(--accent),
+    0 0 12px var(--accent);
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.4;
+}
+
+@utility page-scan-line-specs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 8px var(--accent);
+  pointer-events: none;
+  z-index: 99;
+  opacity: 10%;
+}
+
+@utility scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 19, 19, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 100;
+  will-change: transform;
+}
+
+@utility scanline-effect {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    var(--accent-2),
+    var(--accent),
+    transparent
+  );
+  box-shadow:
+    0 0 8px var(--accent),
+    0 0 12px var(--accent-2);
+  z-index: 10;
+  opacity: 0;
+  transition: none;
+}
+
+@utility animate-scanline-move {
+  animation: scanlineMove 1.5s ease-out forwards;
+}
+
+@utility blink-block {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background-color: var(--accent);
+  vertical-align: middle;
+}
+
+@utility card-node {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@utility corner-tl {
+  position: absolute;
+}
+
+@utility corner-br {
+  position: absolute;
+}
+
+/* Corner decorations - these need to be used with ::before and ::after in components */
+
+@utility crt-flicker-text {
+  animation: flicker 6s linear infinite;
+}
+
+/* Corner decorations with pseudo-elements */
+.corner-tl::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 1px;
+  height: 12px;
+  background-color: var(--accent);
+}
+
+.corner-tl::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 12px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.corner-br::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 1px;
+  height: 12px;
+  background-color: var(--accent);
+}
+
+/* CRT Fallback Image Effect */
+.crt-fallback {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-fallback::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crt-fallback::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Noise / aberration removed — decorative layers disallowed by DESIGN.md §7 */
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.8;
+  }
+  94% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.9;
+  }
+  98% {
+    opacity: 1;
+  }
+}
+
+.crt-flicker {
+  animation: crt-flicker 6s linear infinite;
+}
+
+.corner-br::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -4px;
+  width: 12px;
+  height: 1px;
+  background-color: var(--accent);
+}
