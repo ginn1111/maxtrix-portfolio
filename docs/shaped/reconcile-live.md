@@ -31,7 +31,7 @@ Source: GitHub issue #22 (tickets #23-#28). Ticket #23, the baseline commit, is 
 - **AC-2**: No Case Study is listed or reachable under /projects.
 - **AC-3**: CASE_STUDIES appears in the desktop sidebar and mobile header nav and is highlighted on list and detail routes.
 - **AC-4**: The landing page links to /case-studies.
-- **AC-5**: Every paid item from live Projects (AIOZ Stream, Wallet, Global Map, 6ixgo, Payme x3, YRISM VN, Canalis Club) is a Case Study exactly once; an unknown Case Study id shows not-found.
+- **AC-5**: Every paid item from live Projects (AIOZ Stream, Wallet, Global Map, 6ixgo, Payme x3) is a Case Study exactly once. 6ixgo already covers YRISM VN. Canalis Club is the Freelancer Mobile App Project (same app on live), so it is not a Case Study; an unknown Case Study id shows not-found.
 - **AC-6**: The standalone MDX page and the blog test-mdx page return not-found.
 - **AC-7**: Real Blog Posts still render and `pnpm run lint && pnpm run build` pass.
 - **AC-8**: Landing and Contact each show a Booking action that leads to call scheduling.
@@ -46,7 +46,7 @@ Source: GitHub issue #22 (tickets #23-#28). Ticket #23, the baseline commit, is 
 - case-studies-nav: `data/case-studies.ts`, `app/case-studies/**`, `app/shared/sidebar.tsx`, `app/shared/header.tsx`, `components/layout/**`, `components/sections/terminal-landing-section.tsx`
 - remove-mdx: `app/mdx/**`, `app/hub/blog/test-mdx/**`, `mdx-components.tsx` only if unused
 - booking-contact: `app/contact/**`, `app/api/contact/**`, `components/sections/secure-contact-section.tsx`, `components/sections/terminal-landing-section.tsx` (Booking action only), `wrangler.jsonc` and `open-next.config.ts` for bindings
-- http-smoke: `package.json` (scripts, devDependencies), `pnpm-lock.yaml`, `playwright.config.*`, `e2e/**`
+- http-smoke: `package.json` (scripts, devDependencies), `pnpm-lock.yaml`, `playwright.config.*`, `e2e/**`, `.gitignore` (Playwright artifacts only)
 
 ## Decision Boundaries
 
@@ -56,3 +56,4 @@ Source: GitHub issue #22 (tickets #23-#28). Ticket #23, the baseline commit, is 
 - Do not change Hub, Workflow, Testimonials, Experiences or Specs content.
 - Do not modify `.env*`, credentials or deployment secrets; no visual redesign.
 - Baseline commit (#23) is out of this spec; it must already exist on the default branch.
+- Merging Case Studies into /projects is deferred; Gin will decide later. Until then Case Studies and Projects stay separate.
