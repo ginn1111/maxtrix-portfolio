@@ -1,11 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Separator } from "@base-ui/react/separator";
-import { PROJECTS } from "@/data/projects";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Separator } from "@base-ui/react/separator";
