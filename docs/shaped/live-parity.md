@@ -8,22 +8,23 @@ tasks:
     acceptance: [AC-1, AC-2, AC-3, AC-4]
   - id: install-react-bits
     title: Vendor LetterGlitch, TechText, Lanyard and MagicBento with their dependencies
+    depends_on: [visual-baselines]
     acceptance: [AC-5]
   - id: letter-glitch
     title: LetterGlitch matrix background on every page
-    depends_on: [visual-baselines, install-react-bits]
+    depends_on: [install-react-bits, mobile-menu]
     acceptance: [AC-6, AC-7, AC-8]
   - id: tech-text
     title: TechText hero on the Workflow page
-    depends_on: [visual-baselines, install-react-bits]
+    depends_on: [install-react-bits, mobile-menu]
     acceptance: [AC-9, AC-10, AC-11]
   - id: lanyard
     title: Lanyard ID badge on the Specs page
-    depends_on: [visual-baselines, install-react-bits]
+    depends_on: [install-react-bits, mobile-menu]
     acceptance: [AC-12, AC-13, AC-14]
   - id: magic-bento
     title: MagicBento grid for Projects and Case Studies
-    depends_on: [visual-baselines, install-react-bits]
+    depends_on: [install-react-bits, mobile-menu]
     acceptance: [AC-15, AC-16, AC-17]
   - id: metadata-404
     title: Live metadata and real 404s
@@ -43,7 +44,7 @@ tasks:
     acceptance: [AC-24, AC-25, AC-26]
   - id: post-and-filter
     title: How I Ship With Agents Post and real tag filters
-    depends_on: [visual-baselines]
+    depends_on: [mobile-menu]
     acceptance: [AC-27, AC-28]
   - id: chips-and-bio
     title: Experiences chip strip and Specs bio wording
@@ -62,7 +63,11 @@ Sources: GitHub issues #34 (tickets #35–#39) and #40 (tickets #41–#47), both
 Ticket mapping:
 - #34: `visual-baselines` = #35, `letter-glitch` = #36, `tech-text` = #37, `lanyard` = #38, `magic-bento` = #39. `install-react-bits` is a prefactor that pulls the vendoring and the lockfile change out of #36–#39, so the four effect Tasks can run in parallel without conflicting on `package.json` or `pnpm-lock.yaml`.
 - #40: `metadata-404` = #41, `bento-finish` = #42, `workflow-faq` = #43, `workflow-graphs` = #44, `post-and-filter` = #45, `chips-and-bio` = #46, `mobile-menu` = #47.
-- Order: `workflow-faq` follows `tech-text` and `chips-and-bio` follows `lanyard` only because they edit the same section file.
+- Order exists to prevent merge conflicts as well as to satisfy real dependencies:
+  - `install-react-bits` follows `visual-baselines` because both edit `package.json`.
+  - Every Task that changes a page's screenshot baselines follows `mobile-menu`, because `mobile-menu` rewrites every 390px baseline (binary PNGs can't be merged).
+  - `workflow-faq` follows `tech-text`, and `chips-and-bio` follows `lanyard`, because each pair edits the same section file.
+  - No two Tasks that can run in parallel touch the same file.
 
 Live configuration recovered from the gin1111.dev bundles (use exactly):
 
@@ -180,7 +185,7 @@ Every Task except `install-react-bits` may also add its own `e2e/<task-id>.spec.
 - metadata-404: `app/layout.tsx` (metadata only), `app/projects/[id]/page.tsx`, `app/case-studies/[id]/page.tsx`, `app/not-found.tsx`
 - bento-finish: `data/projects.ts`, `data/case-studies.ts`, `components/sections/project-archive-section.tsx`, `components/terminal/project-card.tsx`, `app/projects/page.tsx`, `app/case-studies/page.tsx`
 - workflow-faq: `data/workflow.ts`, `components/sections/workflow-section.tsx`, new files under `components/workflow/`
-- workflow-graphs: `data/workflow.ts`, `components/sections/workflow-section.tsx`, `components/workflow/**`, `app/globals.css` (React Flow theme overrides only), `package.json` (`@xyflow/react` only), `pnpm-lock.yaml`
+- workflow-graphs: `data/workflow.ts`, `components/sections/workflow-section.tsx`, `components/workflow/**` (including React Flow theme overrides, imported by the graph components, not added to `app/globals.css`), `package.json` (`@xyflow/react` only), `pnpm-lock.yaml`
 - post-and-filter: `data/blog.ts`, `components/blog/blog-archive.tsx`, `components/blog/blog-filter.tsx`, `components/blog/blog-grid.tsx`, `app/hub/blog/**`, `app/hub/page.tsx` (counts only)
 - chips-and-bio: `components/sections/experiences-section.tsx`, `components/terminal/chip.tsx`, a new chip-strip component under `components/terminal/`, `components/sections/system-specs-section.tsx` (bio text only)
 - mobile-menu: `app/shared/header.tsx`, `app/shared/sidebar.tsx` (sharing the nav item list only), a new mobile-menu component under `app/shared/`, `components/layout/**`
