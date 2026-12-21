@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GIN — fullstack developer for hire",
+  title: "GIN — AI-assistant Fullstack Developer",
   description:
-    "Pham (Gin) Van Thuan: fullstack developer who ships web and mobile products with AI agents in the daily workflow. Open for freelance work.",
+    "Pham (Gin) Van Thuan: fullstack developer focused on software engineering with AI tools and AI agents in the daily workflow. Open for freelance work.",
 };
 
 export default function RootLayout({
