@@ -88,29 +88,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    id: "0xD5E6F7A8B9C0D1E2F3A4B5C6D7E8F9A0B1C2D3",
-    title: "YRISM VN Marketplace",
-    company: "YRISM",
-    experienceId: "yrism",
-    description:
-      "Marketplace platform built from scratch with a responsive UI/UX across devices, SSR, streaming, lazy loading, and SEO optimization.",
-    tags: [
-      "React",
-      "Next.js",
-      "Redux Toolkit",
-      "RTK Query",
-      "TypeScript",
-      "Tailwind CSS",
-    ],
-    isPublic: false,
-    features: [
-      "Responsive UI/UX across devices",
-      "Reusable components for post creation, comments, and reactions",
-      "API design with backend engineers",
-      "SSR, streaming, lazy loading, and SEO optimization",
-    ],
-  },
-  {
     id: "0xE5F6A7B8C9D0E1F2A3B4C5D6E7F8A9B0C1D2E3",
     title: "Payme Dashboard",
     company: "PAYME",
@@ -159,25 +136,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Payment gateway integration",
       "Transaction confirmation",
       "Receipt generation",
-    ],
-  },
-  {
-    id: "0xC9D0E1F2A3B4C5D6E7F8A9B0C1D2E3F4A5B6C7",
-    title: "Canalis Club Loyalty App",
-    company: "Canalis Club",
-    experienceId: "canalis",
-    description:
-      "Cross-platform news and loyalty app for Canalis Club with point accumulation, discounts, and event notifications, plus a web admin panel.",
-    tags: ["React Native", "Firebase", "Google Sign-In", "Apple Sign-In"],
-    isPublic: true,
-    link: "https://apps.apple.com/vn/app/cnl/id6478867928?l=vi",
-    features: [
-      "Loyalty point system",
-      "Discount redemption",
-      "Push notifications",
-      "Club location map",
-      "Multi-language support",
-      "Web admin panel for users, promotions, and notifications",
     ],
   },
 ];
