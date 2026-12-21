@@ -138,25 +138,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Receipt generation",
     ],
   },
-  {
-    id: "0xC9D0E1F2A3B4C5D6E7F8A9B0C1D2E3F4A5B6C7",
-    title: "Canalis Club Loyalty App",
-    company: "Canalis Club",
-    experienceId: "canalis",
-    description:
-      "Cross-platform news and loyalty app for Canalis Club with point accumulation, discounts, and event notifications, plus a web admin panel.",
-    tags: ["React Native", "Firebase", "Google Sign-In", "Apple Sign-In"],
-    isPublic: true,
-    link: "https://apps.apple.com/vn/app/cnl/id6478867928?l=vi",
-    features: [
-      "Loyalty point system",
-      "Discount redemption",
-      "Push notifications",
-      "Club location map",
-      "Multi-language support",
-      "Web admin panel for users, promotions, and notifications",
-    ],
-  },
 ];
 
 export function getCaseStudy(id: string) {
