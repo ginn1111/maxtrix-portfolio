@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import type { BlogPost } from "@/data/blog";
-import { BlogFilter, type Filter } from "./blog-filter";
+import { BlogFilter, getFilters, type Filter } from "./blog-filter";
 import { BlogGrid } from "./blog-grid";
 
 export function BlogArchive({ posts }: { posts: BlogPost[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
+  const filters = useMemo(() => getFilters(posts), [posts]);
   const visiblePosts = useMemo(
     () =>
       posts.filter(
@@ -20,6 +21,7 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
   return (
     <>
       <BlogFilter
+        filters={filters}
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
       />
