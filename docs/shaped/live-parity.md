@@ -88,6 +88,7 @@ Live configuration recovered from the gin1111.dev bundles (use exactly):
   The darwin baselines are committed, and the suite passes twice in a row on the same machine.
 - **AC-4**: A `package.json` script updates the screenshot baselines on purpose (build, then Playwright with `--update-snapshots`), and the Playwright config documents when to use it in a comment.
 - **AC-5**: LetterGlitch, TechText, Lanyard and MagicBento, in their TypeScript + Tailwind variants from the React Bits shadcn registry, exist as kebab-case files under `components/ui/` (the same convention as `animated-content.tsx`). Each starts with a comment naming its registry item and URL. `three`, `@hugeicons/react` and `@hugeicons/core-free-icons` are the only new dependencies. No page imports the components yet, and `pnpm run lint && pnpm run build` passes.
+  This Task's review checks are exactly: the four files exist with their header comments; the `package.json` and lockfile diff adds only the three named dependencies; no file outside the Task's Allowed File Scope changed; and `pnpm run lint && pnpm run build` passes. The Task adds no page-visible behaviour, so `pnpm run test:e2e` is not required for it (the Checks rule below applies to the other Tasks). Vendored files may carry targeted `eslint-disable` comments, each noting why, when the registry code fails a lint rule; nothing else in the vendored code is changed.
 - **AC-6**: LetterGlitch is mounted once in the shared app shell, as the first layer behind the sidebar, header, main content and footer, with the live configuration above. The background layer is `aria-hidden` and doesn't catch pointer events.
 - **AC-7**: Playwright, on every nav page:
   - there is exactly one `aria-hidden` background canvas;
@@ -208,4 +209,4 @@ Every Task except `install-react-bits` may also add its own `e2e/<task-id>.spec.
   - The MDX blog on D1 (#1–#8) is out.
 - **Copy:** don't change the landing or contact copy. Workflow hero text comes from the configuration above and the existing subline only.
 - **Merging Case Studies into /projects** is still deferred. Keep the two routes separate.
-- **Checks:** every Task must pass `pnpm run lint && pnpm run build` and `pnpm run test:e2e` before review.
+- **Checks:** every Task except `install-react-bits` must pass `pnpm run lint && pnpm run build` and `pnpm run test:e2e` before review. `install-react-bits` must pass `pnpm run lint && pnpm run build` only (see AC-5).
