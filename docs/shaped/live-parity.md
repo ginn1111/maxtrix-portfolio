@@ -1,6 +1,6 @@
 ---
 slug: live-parity
-status: draft # draft | shaped | completed. Committing `shaped` hands the spec off; this branch becomes the Parent Branch.
+status: shaped # draft | shaped | completed. Committing `shaped` hands the spec off; this branch becomes the Parent Branch.
 followup_count: 0
 tasks:
   - id: visual-baselines
