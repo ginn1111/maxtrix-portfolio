@@ -131,11 +131,12 @@ export function SecureContactSection() {
             <div className="h-px flex-1 bg-outline-variant" />
           </div>
           <h1 className="font-heading text-headline-xl text-primary-fixed-dim mb-4 uppercase tracking-tighter animate-flicker font-mono">
-            Establish Connection
+            Request a Call
           </h1>
           <p className="text-on-surface-variant font-body-md max-w-lg">
-            Input your credentials and transmission data. All communications
-            route through the matrGINx encrypted node network.
+            Tell me what you want to build and I&apos;ll reply to schedule a
+            30-minute call. You&apos;ll leave with a plan and a rough estimate,
+            whether or not we work together.
           </p>
         </div>
 

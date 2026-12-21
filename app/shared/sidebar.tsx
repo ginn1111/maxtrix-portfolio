@@ -26,6 +26,12 @@ export const NAV_ITEMS: NavItem[] = [
     scrambleText: "CAREER_LOG",
   },
   {
+    href: "/case-studies",
+    label: "CASE_STUDIES",
+    icon: "cases",
+    scrambleText: "PAID_NODES",
+  },
+  {
     href: "/projects",
     label: "PROJECTS",
     icon: "account_tree",

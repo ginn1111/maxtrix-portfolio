@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "maxtrix-portfolio",
+  "name": "portfolio",
   "secrets": {
     "required": ["RESEND_API_KEY"],
   },
@@ -22,7 +22,7 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       // The service should match the "name" of your worker
-      "service": "maxtrix-portfolio",
+      "service": "portfolio",
     },
   ],
   "r2_buckets": [

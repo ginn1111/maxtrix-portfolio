@@ -1,8 +1,0 @@
-version: 1
-ginflow:
-  board: matrix-port
-  workspace: /Users/gin/dev/port2/matrix-portfolio
-  worker:
-    profile: ginb
-    provider: custom
-    model: coding
