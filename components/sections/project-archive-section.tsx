@@ -3,12 +3,29 @@
 import type { Project } from "@/data/projects";
 import dayjs from "dayjs";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 interface ProjectArchiveSectionProps {
   projects: Project[];
   // Route prefix for detail links: "/projects" or "/case-studies".
   basePath: string;
+}
+
+// Time is read only on the client after hydration (server snapshot is a
+// placeholder), so server and client markup match. "--:--:--" has the same
+// width as "HH:mm:ss".
+const PLACEHOLDER = "--:--:--";
+let mountedAt: string | null = null;
+const noopSubscribe = () => () => {};
+const clientTime = () => (mountedAt ??= dayjs().format("HH:mm:ss"));
+
+function LogClock() {
+  const time = useSyncExternalStore(
+    noopSubscribe,
+    clientTime,
+    () => PLACEHOLDER,
+  );
+  return <span data-log-clock>{time}</span>;
 }
 
 export function ProjectArchiveSection({
@@ -121,10 +138,10 @@ export function ProjectArchiveSection({
         </div>
         <div className="text-[12px] mt-2 space-y-1 text-on-surface-variant opacity-70">
           <div>
-            [ {dayjs().format("HH:mm:ss")} ] NODE_CONNECTION: ESTABLISHED
+            [ <LogClock /> ] NODE_CONNECTION: ESTABLISHED
           </div>
           <div>
-            [ {dayjs().format("HH:mm:ss")} ] SYS: ALL_SYSTEMS_OPERATIONAL.
+            [ <LogClock /> ] SYS: ALL_SYSTEMS_OPERATIONAL.
             READY_FOR_COMMAND.
           </div>
           <div className="flex items-center">

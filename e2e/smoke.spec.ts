@@ -23,11 +23,9 @@ const CASE_STUDIES = [
   "AIOZ Wallet",
   "AIOZ Global Map",
   "6ixgo",
-  "YRISM VN Marketplace",
   "Payme Dashboard",
   "Payme Merchant Dashboard",
   "Payme B2C Sites",
-  "Canalis Club Loyalty App",
 ];
 
 const REMOVED_ROUTES = ["/mdx", "/hub/blog/test-mdx"];
