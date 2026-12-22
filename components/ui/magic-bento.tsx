@@ -1,6 +1,7 @@
 // React Bits registry item: MagicBento-TS-TW (https://reactbits.dev/r/MagicBento-TS-TW.json)
 /* Local change: vendored code mutates refs during render; disabled react-hooks/refs (React Compiler lint) rather than refactor upstream code. */
 /* eslint-disable react-hooks/refs */
+/* Local change: `singleColumnBelow` prop. The registry code starts every viewport at `columns` and only collapses after the first client measure (the live site's cramped-phone bug). A media query now forces one column in the server HTML, and the resize observer collapses to one below the same width. */
 'use client';
 
 import {
@@ -68,6 +69,7 @@ export interface MagicBentoProps {
   intro?: boolean;
   disableAnimations?: boolean;
   onItemClick?: (item: MagicBentoItem, index: number) => void;
+  singleColumnBelow?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -87,6 +89,7 @@ interface Settings {
   intro: boolean;
   disableAnimations: boolean;
   onItemClick?: (item: MagicBentoItem, index: number) => void;
+  singleColumnBelow: number;
   glow: number[];
 }
 
@@ -766,6 +769,7 @@ const MagicBento = ({
   intro = true,
   disableAnimations = false,
   onItemClick,
+  singleColumnBelow = 0,
   className = '',
   style
 }: MagicBentoProps) => {
@@ -793,6 +797,7 @@ const MagicBento = ({
     intro,
     disableAnimations,
     onItemClick,
+    singleColumnBelow,
     glow
   };
   const settingsRef = useRef(settings);
@@ -1179,7 +1184,7 @@ const MagicBento = ({
       const s = settingsRef.current;
       const width = root.clientWidth;
       const cell = (count: number) => (width - s.gap * (count - 1)) / count;
-      const next = cell(s.columns) >= MIN_CELL ? s.columns : s.columns >= 2 && cell(2) >= MIN_PAIR ? 2 : 1;
+      const next = window.innerWidth < s.singleColumnBelow ? 1 : cell(s.columns) >= MIN_CELL ? s.columns : s.columns >= 2 && cell(2) >= MIN_PAIR ? 2 : 1;
       setCols(next);
       dirty = true;
       wake();
@@ -1304,6 +1309,7 @@ const MagicBento = ({
       className={`${ROOT_CLASS} ${className}`.trim()}
       data-autohide={textAutoHide ? '' : undefined}
       data-motion={disableAnimations ? undefined : ''}
+      data-single={singleColumnBelow > 0 ? '' : undefined}
       data-intro={intro && !disableAnimations ? '' : undefined}
       style={{
         ...vars({
@@ -1323,7 +1329,7 @@ const MagicBento = ({
         ...style
       }}
     >
-      <style>{STYLE}</style>
+      <style>{singleColumnBelow > 0 ? `${STYLE}@media (max-width:${singleColumnBelow - 1}px){.magic-bento[data-single]{grid-template-columns:minmax(0,1fr) !important;grid-auto-rows:minmax(${rowHeight}px,auto) !important}.magic-bento[data-single] .magic-bento__cell{grid-column:auto !important}}` : STYLE}</style>
       {items.map((item, index) => {
         const entry: MagicBentoItem = item ?? {};
         const Visual = typeof entry.visual === 'string' ? VISUALS[entry.visual] : null;
