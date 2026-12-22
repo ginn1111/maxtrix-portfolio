@@ -8,6 +8,7 @@ export interface Project {
   features: string[];
   link?: string; // Live demo URL (for public projects)
   githubLink?: string; // GitHub repository URL
+  previewImage?: string; // Preview screenshot under public/images/
 }
 
 // Work Gin built on his own initiative. Paid work lives in case-studies.ts.

@@ -2,6 +2,7 @@
 
 import type { Project } from "@/data/projects";
 import dayjs from "dayjs";
+import Image from "next/image";
 import MagicBento from "@/components/ui/magic-bento";
 import { useEffect, useSyncExternalStore, type CSSProperties } from "react";
 
@@ -46,9 +47,22 @@ function ProjectCardContent({ project }: { project: Project }) {
         NODE_ID: <span className="inline-block">{project.id.slice(20)}</span>
       </div>
 
-      {/* Placeholder image area */}
       <div className="mb-6 h-40 w-full flex-none overflow-hidden border border-outline-variant bg-surface-container-low">
-        <div className="h-full w-full bg-[radial-gradient(var(--accent-faint)_1px,transparent_1px)] [background-size:18px_18px]" />
+        {project.previewImage ? (
+          <Image
+            src={project.previewImage}
+            alt={`${project.title} preview`}
+            width={1672}
+            height={941}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <div
+            data-preview-placeholder
+            className="h-full w-full bg-[radial-gradient(var(--accent-faint)_1px,transparent_1px)] [background-size:18px_18px]"
+          />
+        )}
       </div>
 
       <h3 className="font-heading text-headline-md text-primary-fixed-dim uppercase mb-2">
@@ -98,8 +112,13 @@ export function ProjectArchiveSection({
     loadGSAP();
   }, []);
 
-  const items = projects.map((project) => ({
+  // Two-column rules: index 0 spans both columns; after it the cards pair up,
+  // so a lone last card (odd count left over) spans both too. The grid ignores
+  // spans in its one-column mode.
+  const lastIsAlone = projects.length > 1 && (projects.length - 1) % 2 === 1;
+  const items = projects.map((project, i) => ({
     id: project.id,
+    colSpan: i === 0 || (lastIsAlone && i === projects.length - 1) ? 2 : 1,
     href: `${basePath}/${project.id}`,
     content: <ProjectCardContent project={project} />,
   }));

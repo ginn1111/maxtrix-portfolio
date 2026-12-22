@@ -181,3 +181,43 @@ export const LIMITS: Limit[] = [
     mechanism: "Execution cards run in isolated worktrees (wt/<task-id>)",
   },
 ];
+
+export type Faq = { question: string; answer: string };
+
+export const FAQ: Faq[] = [
+  {
+    question: "Why not just prompt the agent and review the result?",
+    answer:
+      "A raw prompt does not fix the workspace, requirements, risk or proof. The agent fills those gaps with guesses. The phases and the card settle them before code is touched.",
+  },
+  {
+    question: "What stops an agent from saying it is done when it is not?",
+    answer:
+      "ginflow-gate. Workers finish with kanban_request_review, and the gate checks card fields, verification evidence, linked artifacts, baseline commit and drift. It checks again at kanban_complete. Missing evidence blocks the transition.",
+  },
+  {
+    question: "Can an agent push or merge?",
+    answer:
+      "No. The agent profile forbids remote push. I merge by hand after marking approved_for_mr in Decision.",
+  },
+  {
+    question: "What happens when a card gets blocked?",
+    answer:
+      "A recoverable block is retried up to 3 times. Config, persist and human-input blocks are never auto-resolved; they stay for me.",
+  },
+  {
+    question: "Does the harness live inside my project?",
+    answer:
+      "No. The harness stays in its own repo and the Hermes profile. A project only keeps a short local rules file and one canonical verification command.",
+  },
+  {
+    question: "What if the plan changes mid-way?",
+    answer:
+      "Decision can send work back: enhance and resume go to Execution, reshape goes to Shaping, and a foundational change goes to Discovery. Evidence is kept.",
+  },
+  {
+    question: "Is it finished?",
+    answer:
+      "No, it is early and contracts may change. A Decision review TUI, gateway notifications and merge request publishing are not built yet.",
+  },
+];

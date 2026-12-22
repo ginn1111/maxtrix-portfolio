@@ -26,6 +26,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Docker",
     ],
     isPublic: true,
+    previewImage: "/images/aiozstream_preview.png",
     link: "https://aiozstream.network/",
     features: [
       "Organizing the git submodules and monorepo packages",
@@ -72,12 +73,13 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "0xD4E5F6A7B8C9D0E1F2A3B4C5D6E7F8A9B0C1D2",
     title: "6ixgo",
-    company: "YRISM",
+    company: "YRISM VN",
     experienceId: "yrism",
     description:
       "Social marketplace module enabling users to share classifieds, services, products, restaurants, and jobs.",
     tags: ["React", "Next.js", "TypeScript", "Redux Toolkit", "RTK Query"],
     isPublic: true,
+    previewImage: "/images/6ixgo_preview.png",
     link: "https://6ixgo.com/",
     features: [
       "Post creation with images",
@@ -130,6 +132,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Mini-checkout pages allowing merchants to accept multiple payment methods.",
     tags: ["React", "Next.js", "TypeScript", "Ant Design", "REST API"],
     isPublic: false,
+    previewImage: "/images/payment_preview.png",
     features: [
       "Multiple payment method support",
       "Checkout form optimization",
