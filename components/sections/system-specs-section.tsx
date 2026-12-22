@@ -5,6 +5,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { DigitalFlicker } from "../ui/glitch-text";
 import Image from "next/image";
+import { calculateYOE } from "@/lib/yoe";
 
 const skills = [
   "JavaScript",
@@ -107,7 +108,7 @@ function PortraitBadge() {
       {/* Bottom label with glow */}
       <div className="absolute bottom-4 left-4 font-heading text-primary-fixed-dim text-sm z-20">
         <span className="relative">
-          <DigitalFlicker>[ +3YOE ]</DigitalFlicker>
+          <DigitalFlicker>[ +{calculateYOE()}YOE ]</DigitalFlicker>
         </span>
       </div>
     </div>

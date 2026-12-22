@@ -4,26 +4,7 @@ import { useEffect, useRef } from "react";
 import { ChipStrip } from "../terminal/chip-strip";
 import { DigitalFlicker } from "../ui/glitch-text";
 import { EXPERIENCES } from "@/data/experiences";
-
-// Calculate total years of experience
-const calculateYOE = () => {
-  const now = new Date();
-  let totalMonths = 0;
-
-  EXPERIENCES.forEach((exp) => {
-    if (exp.includeInYOE === false) return; // Skip entries not included in YOE
-
-    const start = exp.startDate ? exp.startDate : new Date();
-    const end = exp.endDate ? exp.endDate : now;
-
-    const months =
-      (end.getFullYear() - start.getFullYear()) * 12 +
-      (end.getMonth() - start.getMonth());
-    totalMonths += Math.max(0, months);
-  });
-
-  return (totalMonths / 12).toFixed(0);
-};
+import { calculateYOE } from "@/lib/yoe";
 
 export function ExperiencesSection() {
   const cardsRef = useRef<HTMLDivElement[]>([]);

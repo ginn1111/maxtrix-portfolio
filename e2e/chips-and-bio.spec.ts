@@ -52,6 +52,13 @@ test("AC-29: reduced motion is static, wraps, every chip visible", async ({
   await expect(strip.locator("[data-chip-copy='1']")).toBeHidden();
 });
 
+test("AC-30: Specs YOE badge equals the value from Experience data", async ({
+  page,
+}) => {
+  await page.goto("/specs");
+  await expect(page.getByText(`+${yoe()}YOE`)).toBeVisible();
+});
+
 test("AC-30: live bio wording", async ({ page }) => {
   await page.goto("/specs");
   await expect(
