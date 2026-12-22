@@ -4,6 +4,8 @@ import {
   BOARD_SNAPSHOT,
   BOUNDARY,
   FAQ,
+  HARNESS_PANELS,
+  HARNESS_STEPS,
   LIMITS,
   OWNERSHIP,
   PHASES,
@@ -11,6 +13,10 @@ import {
 } from "@/data/workflow";
 import TechText from "@/components/ui/tech-text";
 import AnimatedContent from "@/components/ui/animated-content";
+import {
+  BoundaryGraph,
+  HarnessGraph,
+} from "@/components/workflow/workflow-graphs";
 import { useRef, useState } from "react";
 
 const CELL = 10;
@@ -21,12 +27,14 @@ const REVEAL = { distance: 12, duration: 0.4, threshold: 0.1 } as const;
 function BoundaryList({
   layers,
   phaseId,
+  label,
 }: {
   layers: Layer[];
   phaseId: string;
+  label?: string;
 }) {
   return (
-    <ul className="space-y-2">
+    <ul aria-label={label} className="space-y-2">
       {layers.map((l) => {
         const on = l.active.includes(phaseId);
         return (
@@ -82,10 +90,7 @@ export function WorkflowSection() {
           <p className="font-mono text-code-sm text-on-surface-variant mb-4">
             00 / HERO
           </p>
-          <h1
-            id="wf-title"
-            className="h-24 sm:h-32 lg:h-40 text-on-background"
-          >
+          <h1 id="wf-title" className="h-24 sm:h-32 lg:h-40 text-on-background">
             <TechText
               text="How I ship with agents."
               fontSize={96}
@@ -261,31 +266,69 @@ export function WorkflowSection() {
           <p className="font-mono text-code-sm text-on-surface-variant mb-2">
             03 / BOUNDARY · lit = in play during {phase.label}
           </p>
-          <BoundaryList layers={BOUNDARY} phaseId={phase.id} />
+          <BoundaryGraph phase={phase} />
+          <div className="sr-only">
+            <BoundaryList
+              layers={BOUNDARY}
+              phaseId={phase.id}
+              label="System boundary layers"
+            />
+          </div>
         </section>
       </AnimatedContent>
 
       <AnimatedContent {...REVEAL} className="mt-16">
-        <section aria-labelledby="wf-limits">
-          <h2 id="wf-limits" className="text-2xl font-bold mb-2">
-            Hard limits
+        <section aria-labelledby="wf-harness">
+          <h2 id="wf-harness" className="text-2xl font-bold mb-2">
+            Gin harness
           </h2>
           <p className="font-mono text-code-sm text-on-surface-variant mb-2">
-            04 / LIMITS
+            04 / HARNESS
           </p>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {LIMITS.map((l) => (
-              <li key={l.label} className="border border-outline-variant p-4">
-                <p className="font-mono text-code-sm text-secondary border border-secondary px-2 py-1 inline-block mb-3">
-                  {l.label}
-                </p>
-                <p className="font-bold">{l.rule}</p>
-                <p className="font-mono text-code-sm text-on-surface-variant mt-2 break-words">
-                  ENFORCED BY · {l.mechanism}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="min-w-0">
+              <HarnessGraph phase={phase} />
+              <p className="font-mono text-code-sm text-on-surface-variant mt-2">
+                lit = selected phase · amber = rejected, back to Execution
+              </p>
+              <ol aria-label="Harness steps" className="sr-only">
+                {HARNESS_STEPS.map((st) => (
+                  <li
+                    key={st.id}
+                    aria-current={
+                      st.active.includes(phase.id) ? "true" : undefined
+                    }
+                  >
+                    {st.label} {st.detail}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="min-w-0 space-y-5">
+              <div>
+                <h3 className="font-mono text-code-sm text-on-surface-variant mb-1">
+                  WHAT IT IS
+                </h3>
+                <p>{HARNESS_PANELS.whatItIs}</p>
+              </div>
+              <div>
+                <h3 className="font-mono text-code-sm text-on-surface-variant mb-1">
+                  HOW THE WORKFLOW RUNS
+                </h3>
+                <p>{HARNESS_PANELS.howItRuns}</p>
+              </div>
+              <div>
+                <h3 className="font-mono text-code-sm text-on-surface-variant mb-1">
+                  WHAT IT SOLVES
+                </h3>
+                <ul className="list-disc pl-5 space-y-1">
+                  {HARNESS_PANELS.solves.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </section>
       </AnimatedContent>
 
@@ -323,6 +366,30 @@ export function WorkflowSection() {
               </details>
             ))}
           </div>
+        </section>
+      </AnimatedContent>
+
+      <AnimatedContent {...REVEAL} className="mt-16">
+        <section aria-labelledby="wf-limits">
+          <h2 id="wf-limits" className="text-2xl font-bold mb-2">
+            Hard limits
+          </h2>
+          <p className="font-mono text-code-sm text-on-surface-variant mb-2">
+            06 / LIMITS
+          </p>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {LIMITS.map((l) => (
+              <li key={l.label} className="border border-outline-variant p-4">
+                <p className="font-mono text-code-sm text-secondary border border-secondary px-2 py-1 inline-block mb-3">
+                  {l.label}
+                </p>
+                <p className="font-bold">{l.rule}</p>
+                <p className="font-mono text-code-sm text-on-surface-variant mt-2 break-words">
+                  ENFORCED BY · {l.mechanism}
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
       </AnimatedContent>
     </div>
