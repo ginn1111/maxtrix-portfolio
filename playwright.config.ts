@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 // Screenshot baselines (e2e/visual.spec.ts-snapshots) are committed for darwin.
 // Update them ONLY on purpose, when a page's look changed deliberately:
