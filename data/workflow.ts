@@ -154,6 +154,61 @@ export const BOUNDARY: Layer[] = [
   },
 ];
 
+export type HarnessStep = {
+  id: string;
+  label: string;
+  detail: string;
+  active: string[]; // Phase ids during which this step is lit
+};
+
+export const HARNESS_STEPS: HarnessStep[] = [
+  {
+    id: "discovery",
+    label: "Discovery",
+    detail: "gin + agent",
+    active: ["discovery"],
+  },
+  {
+    id: "shaping",
+    label: "Shaping",
+    detail: "agent drafts, gin approves",
+    active: ["shaping"],
+  },
+  {
+    id: "execution",
+    label: "Execution",
+    detail: "worker per card",
+    active: ["execution"],
+  },
+  {
+    id: "gate",
+    label: "ginflow-gate",
+    detail: "checks evidence + drift",
+    active: ["execution"],
+  },
+  {
+    id: "decision",
+    label: "Decision",
+    detail: "gin reviews",
+    active: ["decision"],
+  },
+  { id: "merge", label: "Merge", detail: "gin, by hand", active: ["decision"] },
+];
+
+export const HARNESS_PANELS = {
+  whatItIs:
+    "gin-harness is the rule layer around Hermes agents: the ginflow skill, ginflow-gate and a routing core. It decides what an agent may do and what proof it must leave.",
+  howItRuns:
+    "Work moves Discovery, Shaping, Execution, Decision. Agents only write code inside a Kanban card, in an isolated worktree, inside the card scope. Gin approves between phases.",
+  solves: [
+    "Agents invent requirements: work needs a spec and card first",
+    "Scope creep: a card fixes the scope, one active card per workspace",
+    "Fake done: no completion without fresh lint and build evidence",
+    "Stale docs: ginflow-gate blocks when linked artifacts drift",
+    "Risky actions: agents never push; gin merges by hand",
+  ],
+};
+
 export type Limit = { label: string; rule: string; mechanism: string };
 
 // Each limit names the real mechanism that enforces it.
