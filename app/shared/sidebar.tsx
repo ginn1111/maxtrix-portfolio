@@ -63,9 +63,13 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
+export function isNavActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 function NavItem({ href, label, icon, scrambleText }: NavItem) {
   const pathname = usePathname();
-  const isActive = pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = isNavActive(pathname, href);
 
   return (
     <Link
