@@ -3,6 +3,7 @@
 import {
   BOARD_SNAPSHOT,
   BOUNDARY,
+  FAQ,
   LIMITS,
   OWNERSHIP,
   PHASES,
@@ -285,6 +286,43 @@ export function WorkflowSection() {
               </li>
             ))}
           </ul>
+        </section>
+      </AnimatedContent>
+
+      <AnimatedContent {...REVEAL} className="mt-16">
+        <section aria-labelledby="wf-faq">
+          <h2 id="wf-faq" className="text-2xl font-bold mb-2">
+            Questions people ask
+          </h2>
+          <p className="font-mono text-code-sm text-on-surface-variant mb-4">
+            05 / FAQ
+          </p>
+          <div className="grid gap-3">
+            {FAQ.map((f) => (
+              <details
+                key={f.question}
+                data-testid="faq-item"
+                className="group border border-outline-variant p-4"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
+                  <span>{f.question}</span>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-primary group-open:hidden"
+                  >
+                    +
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-primary hidden group-open:inline"
+                  >
+                    −
+                  </span>
+                </summary>
+                <p className="mt-3 text-on-surface-variant">{f.answer}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </AnimatedContent>
     </div>
