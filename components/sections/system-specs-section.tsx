@@ -317,16 +317,14 @@ export function SystemSpecsSection() {
                 backend development
               </span>{" "}
               to understand APIs, data flow, services, and system behavior more
-              deeply. I also use{" "}
-              <span className="text-primary-fixed-dim">AI coding agents</span>{" "}
-              as part of my workflow to support research, implementation and
-              testing,
+              deeply. I build{" "}
+              <span className="text-primary-fixed-dim">agentic workflows</span>{" "}
+              that multiply my productivity across the entire SDLC.
             </p>
             <p>
               <span className="text-primary-fixed-dim">What&apos;s next:</span>{" "}
               becoming a more well-rounded Software Engineer — deepening my
-              frontend expertise, strengthening my backend foundation, and
-              building better engineering workflows with AI.
+              frontend expertise and strengthening my backend foundation.
               <span className="blink-block animate-blink-block ml-1" />
             </p>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Badge } from "../ui/badge";
+import { ChipStrip } from "../terminal/chip-strip";
 import { DigitalFlicker } from "../ui/glitch-text";
 import { EXPERIENCES } from "@/data/experiences";
 
@@ -121,13 +121,7 @@ export function ExperiencesSection() {
                 {exp.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
-                {exp.tech.map((t) => (
-                  <Badge variant="tech" key={t}>
-                    {t}
-                  </Badge>
-                ))}
-              </div>
+              <ChipStrip items={exp.tech} />
             </div>
           ))}
         </div>
