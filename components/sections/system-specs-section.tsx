@@ -1,7 +1,8 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { DigitalFlicker } from "../ui/glitch-text";
 import Image from "next/image";
 
@@ -34,6 +35,84 @@ const skills = [
   "Vite",
   "Notion",
 ];
+
+// Client-only: three.js stays out of every other route's bundle.
+const Lanyard = dynamic(() => import("@/components/ui/lanyard"), {
+  ssr: false,
+});
+
+// Theme: --surface / --accent from app/globals.css (Lanyard needs literal colours).
+const BADGE_CARD_COLOR = "#112615";
+const BADGE_STRAP_COLOR = "#1ad6b0";
+
+const subscribeNever = () => () => {};
+let webglSupport: boolean | undefined;
+function detectWebGL() {
+  if (webglSupport === undefined) {
+    try {
+      const canvas = document.createElement("canvas");
+      webglSupport = !!(
+        canvas.getContext("webgl2") || canvas.getContext("webgl")
+      );
+    } catch {
+      webglSupport = false;
+    }
+  }
+  return webglSupport;
+}
+
+function PortraitBadge() {
+  // false on the server and during hydration, so the placeholder is server-rendered.
+  const hasWebGL = useSyncExternalStore(subscribeNever, detectWebGL, () => false);
+
+  return (
+    <div
+      data-testid="portrait"
+      className="aspect-square w-full mb-6 border border-primary-fixed-dim p-2 relative overflow-hidden group"
+    >
+      {hasWebGL ? (
+        <div
+          role="img"
+          aria-label="Portrait of Gin"
+          className="absolute inset-2"
+        >
+          <Lanyard
+            frontImage="/images/avatar.png"
+            cardColor={BADGE_CARD_COLOR}
+            strapColor={BADGE_STRAP_COLOR}
+          />
+        </div>
+      ) : (
+        <>
+          {/* CRT scanlines overlay */}
+          <div className="absolute inset-0 z-20 pointer-events-none">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-fixed-dim/5 to-transparent animate-scan" />
+            <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(0,0,0,0.15)_2px,rgba(0,0,0,0.15)_4px)]" />
+          </div>
+          {/* Glow effect */}
+          <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-primary-fixed-dim/10" />
+          {/* Top gradient */}
+          <div className="absolute inset-0 z-10 bg-primary-fixed-dim/30 opacity-50" />
+          <DigitalFlicker className="absolute inset-0">
+            <Image
+              fill
+              src="/images/avatar.png"
+              alt="Portrait of Gin"
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="object-cover grayscale-100 brightness-75 contrast-90"
+            />
+          </DigitalFlicker>
+        </>
+      )}
+      {/* Bottom label with glow */}
+      <div className="absolute bottom-4 left-4 font-heading text-primary-fixed-dim text-sm z-20">
+        <span className="relative">
+          <DigitalFlicker>[ +3YOE ]</DigitalFlicker>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function SystemSpecsSection() {
   const bioRef = useRef<HTMLDivElement>(null);
@@ -87,38 +166,15 @@ export function SystemSpecsSection() {
       {/* Bento Grid Layout */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 px-5 container">
         {/* Profile Avatar & Identity */}
-        <div className="md:col-span-5 relative p-6 border border-outline-variant bg-surface-container-lowest">
+        <div
+          data-testid="profile-card"
+          className="md:col-span-5 relative p-6 border border-outline-variant bg-surface-container-lowest">
           <div className="crosshair crosshair-tl" />
           <div className="crosshair crosshair-tr" />
           <div className="crosshair crosshair-bl" />
           <div className="crosshair crosshair-br" />
 
-          <div className="aspect-square w-full mb-6 border border-primary-fixed-dim p-2 relative overflow-hidden group">
-            {/* CRT scanlines overlay */}
-            <div className="absolute inset-0 z-20 pointer-events-none">
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-fixed-dim/5 to-transparent animate-scan" />
-              <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(0,0,0,0.15)_2px,rgba(0,0,0,0.15)_4px)]" />
-            </div>
-            {/* Glow effect */}
-            <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-primary-fixed-dim/10" />
-            {/* Top gradient */}
-            <div className="absolute inset-0 z-10 bg-primary-fixed-dim/30 opacity-50" />
-            <DigitalFlicker className="absolute inset-0">
-              <Image
-                fill
-                src="/images/avatar.png"
-                alt="Portrait of Gin"
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover grayscale-100 brightness-75 contrast-90"
-              />
-            </DigitalFlicker>
-            {/* Bottom label with glow */}
-            <div className="absolute bottom-4 left-4 font-heading text-primary-fixed-dim text-sm z-20">
-              <span className="relative">
-                <DigitalFlicker>[ +3YOE ]</DigitalFlicker>
-              </span>
-            </div>
-          </div>
+          <PortraitBadge />
 
           <div className="space-y-3">
             <div className="flex justify-between font-mono text-label-sm">
