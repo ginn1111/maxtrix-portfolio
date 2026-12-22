@@ -97,6 +97,46 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-i-ship-with-agents",
+    id: "004",
+    title: "How I Ship With Agents",
+    date: "2026-05-22",
+    readTime: "05 MIN",
+    tags: ["AI AGENTS", "WORKFLOW"],
+    excerpt:
+      "I own intent and every gate; Hermes runs the rest. The four phases, who owns each one, the system boundary, and the harness that enforces it.",
+    sections: [
+      {
+        heading: "FOUR PHASES, ONE ORDER",
+        paragraphs: [
+          "Work moves through Discovery, Shaping, Execution and Decision, always in that order. Discovery frames the problem, boundaries and vocabulary before any code exists. Shaping turns the approved handoff into a spec, a plan and blocked Kanban cards.",
+          "Execution runs one Hermes worker per card, in an isolated worktree, inside the card scope. Decision is a read-only human review of the integrated work before anything merges.",
+        ],
+      },
+      {
+        heading: "WHO OWNS WHAT",
+        paragraphs: [
+          "I frame the problem, approve the plan and merge by hand. The agent researches, drafts and builds. No phase hands the keys over: an agent writes code only inside a card, and only a human approves what leaves it.",
+          "Each phase ends in a gate I own, such as approving the Shaping handoff or marking work approved for merge. Agents never push.",
+        ],
+      },
+      {
+        heading: "THE SYSTEM BOUNDARY",
+        paragraphs: [
+          "The boundary nests by real containment. The human sits outside; the workspace holds Hermes orchestration with its profiles, Kanban and cron; the harness and the workers live inside that, and the target repository sits at the edge.",
+          "Context tools such as CodeGraph and drawio feed Discovery and Shaping. Which layers are in play depends on the phase, so the page highlights the active ones as you switch phases.",
+        ],
+      },
+      {
+        heading: "THE HARNESS THAT ENFORCES IT",
+        paragraphs: [
+          "The rules live in gin-harness: the ginflow skill, ginflow-gate and a routing core. It decides what an agent may do and what proof it must leave behind.",
+          "ginflow-gate rejects missing evidence or drift and sends the card back to Execution, so work only reaches review with proof attached.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

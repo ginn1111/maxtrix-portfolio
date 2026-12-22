@@ -8,6 +8,7 @@ import {
   PHASES,
   type Layer,
 } from "@/data/workflow";
+import TechText from "@/components/ui/tech-text";
 import AnimatedContent from "@/components/ui/animated-content";
 import { useRef, useState } from "react";
 
@@ -75,17 +76,27 @@ export function WorkflowSection() {
 
   return (
     <div className="max-w-container-max mx-auto w-full px-5 pb-16">
-      <section aria-labelledby="wf-title" className="grid gap-8 lg:grid-cols-2">
+      <section aria-labelledby="wf-title" className="grid gap-8">
         <div className="min-w-0">
           <p className="font-mono text-code-sm text-on-surface-variant mb-4">
             00 / HERO
           </p>
-          <h1 id="wf-title" className="text-4xl font-bold leading-tight">
-            <span className="text-on-background">How I ship with agents.</span>{" "}
-            <span className="text-on-surface-variant">
-              I own intent and every gate; Hermes runs the rest.
-            </span>
+          <h1
+            id="wf-title"
+            className="h-24 sm:h-32 lg:h-40 text-on-background"
+          >
+            <TechText
+              text="How I ship with agents."
+              fontSize={96}
+              fontWeight={700}
+              align="left"
+              intro="type"
+              labels={false}
+            />
           </h1>
+          <p className="mt-4 text-on-surface-variant">
+            I own intent and every gate; Hermes runs the rest.
+          </p>
         </div>
         <figure className="min-w-0 bg-background border border-outline-variant p-1">
           <div className="bg-surface border border-outline-variant p-4">
@@ -93,9 +104,17 @@ export function WorkflowSection() {
               SNAPSHOT {BOARD_SNAPSHOT.capturedAt} · board{" "}
               {BOARD_SNAPSHOT.board} · $ {BOARD_SNAPSHOT.command}
             </figcaption>
-            <pre className={`font-mono text-code-sm overflow-x-auto ${FADE}`}>
-              {BOARD_SNAPSHOT.lines.join("\n")}
-            </pre>
+            <ul className="font-mono text-code-sm">
+              {BOARD_SNAPSHOT.lines.map((line) => (
+                <li
+                  key={line}
+                  data-testid="board-row"
+                  className="whitespace-pre-wrap break-words"
+                >
+                  {line}
+                </li>
+              ))}
+            </ul>
           </div>
         </figure>
       </section>

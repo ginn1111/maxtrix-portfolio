@@ -1,15 +1,20 @@
 "use client";
 
-export const FILTERS = ["all", "schema", "audit", "css", "ops"] as const;
+export type Filter = string;
 
-export type Filter = (typeof FILTERS)[number];
+export function getFilters(posts: { tags: string[] }[]): Filter[] {
+  const tags = new Set(posts.flatMap((post) => post.tags.map((t) => t.toLowerCase())));
+  return ["all", ...tags];
+}
 
 interface BlogFilterProps {
+  filters: Filter[];
   activeFilter: Filter;
   onFilterChange: (filter: Filter) => void;
 }
 
 export function BlogFilter({
+  filters,
   activeFilter,
   onFilterChange,
 }: BlogFilterProps) {
@@ -18,7 +23,7 @@ export function BlogFilter({
       <span className="mr-1 text-[10px] uppercase tracking-[0.08em] text-on-surface-variant">
         TECH_STACK:
       </span>
-      {FILTERS.map((filter) => {
+      {filters.map((filter) => {
         const isActive = activeFilter === filter;
         return (
           <button
