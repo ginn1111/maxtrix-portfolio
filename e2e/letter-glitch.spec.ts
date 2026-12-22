@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+// The background layer from app/shared/index.tsx; other canvases (Lanyard) are not it.
+const BG = 'div[aria-hidden="true"].fixed canvas';
+
 const PAGES = [
   "/",
   "/specs",
@@ -17,7 +20,7 @@ for (const path of PAGES) {
     page,
   }) => {
     await page.goto(path);
-    await expect(page.locator('canvas[aria-hidden="true"]')).toHaveCount(1);
+    await expect(page.locator(BG)).toHaveCount(1);
 
     // A nav link under the background receives the click and navigates.
     const target = path === "/contact" ? "/specs" : "/contact";
@@ -52,18 +55,18 @@ test("background layer sits behind the content and is not hit-testable", async (
     return el?.tagName;
   });
   expect(hit).not.toBe("CANVAS");
-  const canvasBox = await page.locator("canvas").boundingBox();
+  const canvasBox = await page.locator(BG).boundingBox();
   const vp = page.viewportSize()!;
   expect(canvasBox).toMatchObject({ x: 0, y: 0, width: vp.width, height: vp.height });
 });
 
 test("client-side navigation keeps the same canvas element", async ({ page }) => {
   await page.goto("/");
-  const handle = await page.locator("canvas").elementHandle();
+  const handle = await page.locator(BG).elementHandle();
   await page.locator('aside a[href="/specs"]').click();
   await expect(page).toHaveURL(/\/specs$/);
   expect(await handle!.evaluate((el) => el.isConnected)).toBe(true);
-  await expect(page.locator('canvas[aria-hidden="true"]')).toHaveCount(1);
+  await expect(page.locator(BG)).toHaveCount(1);
 });
 
 test("without WebGL the home page logs no console errors", async ({ page }) => {

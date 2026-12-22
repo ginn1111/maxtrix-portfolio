@@ -63,7 +63,7 @@ test("AC-13: with WebGL disabled /specs shows the static avatar", async ({ page 
   const img = page.getByRole("img", { name: "Portrait of Gin" });
   await expect(img).toBeVisible();
   await expect(img).toHaveAttribute("src", /avatar/);
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator("main canvas")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
