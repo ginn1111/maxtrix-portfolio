@@ -1,5 +1,6 @@
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
+import { TestimonialDeck } from "@/components/testimonials/testimonial-deck";
+import { TESTIMONIALS } from "@/data/testimonials";
 
 export default function TestimonialsPage() {
-  return <TestimonialsSection />;
+  return <TestimonialDeck items={TESTIMONIALS} />;
 }

@@ -24,7 +24,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <Header />
       <main className="md:ml-[var(--rail)] md:pt-8 py-14 px-margin min-h-screen flex flex-col items-center relative @container">
-        <div className="w-full max-w-[var(--maxw)] flex flex-col items-center">
+        <div className="w-full max-w-[var(--maxw)] flex flex-col items-center has-[>.fill-page]:flex-1">
           {children}
         </div>
       </main>
