@@ -9,7 +9,6 @@ const PAGES = [
   "/experiences",
   "/case-studies",
   "/projects",
-  "/workflow",
   "/testimonials",
   "/hub",
   "/contact",

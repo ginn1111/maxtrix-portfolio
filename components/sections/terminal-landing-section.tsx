@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { TerminalButton } from "@/components/terminal/terminal-button";
 import Link from "next/link";
 import { DigitalFlicker } from "../ui/glitch-text";
-import { CASE_STUDIES } from "@/data/case-studies";
 import { PROJECTS } from "@/data/projects";
 
 export function TerminalLandingSection() {
@@ -131,7 +130,7 @@ export function TerminalLandingSection() {
                 >
                   I&apos;m Gin. I design and ship web and mobile products end to
                   end, from Web3 streaming to fintech dashboards, and AI agents
-                  are part of how I work every day. Review the case studies,
+                  are part of how I work every day. See how I ship with agents,
                   then request a call.
                 </p>
                 <div className="space-y-1 font-mono text-on-surface-variant opacity-80 mt-8">
@@ -170,10 +169,6 @@ export function TerminalLandingSection() {
                     [ SYSTEM_INDEX ]
                   </p>
                   <ul className="font-mono text-primary-fixed-dim space-y-1">
-                    <li className="flex items-center gap-2">
-                      <span className="w-1 h-1 bg-primary-fixed-dim" />{" "}
-                      CASE_STUDIES: {CASE_STUDIES.length.toString().padStart(2, "0")}
-                    </li>
                     <li className="flex items-center gap-2 text-secondary-container">
                       <DigitalFlicker>
                         <span className="w-1 h-1 bg-secondary-container" />{" "}
@@ -209,10 +204,10 @@ export function TerminalLandingSection() {
           className="border border-outline-variant p-4 bg-background/60"
         >
           <Link
-            href="/workflow"
+            href="/case-studies"
             className="block font-mono text-label-sm text-primary-fixed-dim mb-1 hover:text-primary"
           >
-            [ WORKFLOW ] →
+            [ CASE_STUDIES ] →
           </Link>
           <p className="font-mono text-on-surface-variant">AI_AGENTS_DAILY</p>
         </div>

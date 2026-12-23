@@ -17,7 +17,7 @@ _Avoid_: Company, workplace
 ### Content
 
 **Case Study**:
-An account of work someone paid Gin to do, either a Client (freelance) or an Employer (full-time). It may be anonymized when they can't be named.
+How Gin ships software with agents, shown on the `/case-studies` page under the title "How I ship with agents". The old per-engagement Case Studies are gone; paid work appears under Experiences.
 _Avoid_: Portfolio item, work, job
 
 **Project**:
@@ -33,7 +33,7 @@ A short, informal note in Gin's Log, written while the work is happening. A Post
 _Avoid_: Log post, update, tweet
 
 **Workflow**:
-How Gin uses AI in his everyday development work. It has its own page, and Posts go into the details.
+How Gin uses AI in his everyday development work. It is presented as the Case Study page (`/case-studies`; `/workflow` redirects there), and Posts go into the details.
 _Avoid_: AI stack, process, methodology
 
 ### Conversion

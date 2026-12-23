@@ -110,9 +110,3 @@ export const EXPERIENCES: Experience[] = [
     ],
   },
 ];
-
-export function getExperience(id: Experience["id"]): Experience {
-  const experience = EXPERIENCES.find((e) => e.id === id);
-  if (!experience) throw new Error(`Unknown experience: ${id}`);
-  return experience;
-}

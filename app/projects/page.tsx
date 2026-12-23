@@ -22,7 +22,7 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <ProjectArchiveSection projects={PROJECTS} basePath="/projects" />
+        <ProjectArchiveSection projects={PROJECTS} />
       </div>
     </div>
   );

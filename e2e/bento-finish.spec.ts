@@ -2,7 +2,6 @@ import { expect, test, type Page } from "@playwright/test";
 
 const ROUTES = [
   { path: "/projects", count: 3 },
-  { path: "/case-studies", count: 7 },
 ];
 
 const cardWidths = (page: Page, path: string) =>
@@ -59,34 +58,9 @@ for (const { path, count } of ROUTES) {
 test.describe("preview images", () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
 
-  const WITH_IMAGE = [
-    "AIOZ Stream",
-    "6ixgo",
-    "Payme B2C Sites",
-  ];
-
-  test("wired case studies show an image with alt naming the work", async ({
-    page,
-  }) => {
-    await page.goto("/case-studies");
-    for (const title of WITH_IMAGE) {
-      const img = page.locator(`main img[alt*="${title}"]`);
-      await expect(img, title).toHaveCount(1);
-      await expect(img).toBeVisible();
-    }
-    expect(await page.locator("main img").count()).toBe(WITH_IMAGE.length);
-  });
-
   test("cards without an image keep the dotted placeholder", async ({ page }) => {
-    await page.goto("/case-studies");
-    await expect(page.locator("main [data-preview-placeholder]")).toHaveCount(4);
     await page.goto("/projects");
     await expect(page.locator("main [data-preview-placeholder]")).toHaveCount(3);
     await expect(page.locator("main img")).toHaveCount(0);
-  });
-
-  test("YRISM case study is labelled YRISM VN", async ({ page }) => {
-    await page.goto("/case-studies");
-    await expect(page.locator("main")).toContainText("[YRISM VN]");
   });
 });

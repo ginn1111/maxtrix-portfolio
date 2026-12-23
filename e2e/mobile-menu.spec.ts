@@ -5,7 +5,6 @@ const NAV = [
   { href: "/experiences", label: "EXPERIENCES" },
   { href: "/case-studies", label: "CASE_STUDIES" },
   { href: "/projects", label: "PROJECTS" },
-  { href: "/workflow", label: "WORKFLOW" },
   { href: "/testimonials", label: "TESTIMONIALS" },
   { href: "/hub", label: "HUB" },
   { href: "/contact", label: "CONTACT" },
@@ -28,16 +27,6 @@ test.describe("phone", () => {
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }
-
-  test("detail route shows its list route's name", async ({ page }) => {
-    await page.goto("/case-studies");
-    const href = await page
-      .locator('main a[href^="/case-studies/"]')
-      .first()
-      .getAttribute("href");
-    await page.goto(href!);
-    await expect(page.getByTestId("current-page")).toHaveText("CASE_STUDIES");
-  });
 
   test("expanded state toggles and panel lists every nav item", async ({
     page,

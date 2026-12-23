@@ -6,7 +6,6 @@ const PAGES = [
   { name: "experiences", path: "/experiences" },
   { name: "case-studies", path: "/case-studies" },
   { name: "projects", path: "/projects" },
-  { name: "workflow", path: "/workflow" },
   { name: "hub", path: "/hub" },
   { name: "contact", path: "/contact" },
 ];

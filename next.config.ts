@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/workflow", destination: "/case-studies", permanent: true },
+    ];
+  },
   allowedDevOrigins: ["100.75.185.45", "10.0.0.25"],
 };
 

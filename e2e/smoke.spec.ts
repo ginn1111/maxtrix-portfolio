@@ -6,7 +6,6 @@ const NAV_LINKS = [
   "/experiences",
   "/case-studies",
   "/projects",
-  "/workflow",
   "/testimonials",
   "/hub",
   "/contact",
@@ -18,7 +17,8 @@ const PROJECTS = [
   "Freelancer Mobile App",
 ];
 
-const CASE_STUDIES = [
+// Former case study titles: they must not appear anywhere in Projects.
+const REMOVED_CASE_STUDIES = [
   "AIOZ Stream",
   "AIOZ Wallet",
   "AIOZ Global Map",
@@ -65,32 +65,53 @@ test.describe("navigation", () => {
 });
 
 test.describe("case studies", () => {
-  test("list shows every case study with a working detail page", async ({
+  test("/case-studies shows only the workflow headline", async ({
     page,
-    request,
   }) => {
     await page.goto("/case-studies");
-    const body = page.locator("body");
-    for (const title of CASE_STUDIES) {
-      await expect(body).toContainText(title);
-    }
-    const hrefs = await detailHrefs(page, "/case-studies");
-    expect(hrefs.length).toBeGreaterThanOrEqual(CASE_STUDIES.length);
-    for (const href of hrefs) {
-      expect((await request.get(href)).status(), href).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+      "How I ship with agents.",
+    );
+    await expect(page.locator("main h2, main figure, main article")).toHaveCount(0);
+    await expect(page.locator('main a[href^="/case-studies/"]')).toHaveCount(0);
+    for (const title of REMOVED_CASE_STUDIES) {
+      await expect(page.locator("body")).not.toContainText(title);
     }
   });
 
-  test("detail page renders title", async ({ page }) => {
-    const [first] = await detailHrefs(page, "/case-studies");
-    await page.goto(first);
-    await expect(page.locator("h1").first()).toBeVisible();
+  test("/workflow redirects to /case-studies", async ({ page, request }) => {
+    const res = await request.get("/workflow", { maxRedirects: 0 });
+    expect([301, 302, 307, 308]).toContain(res.status());
+    expect(new URL(res.headers()["location"], "http://x").pathname).toBe(
+      "/case-studies",
+    );
+    await page.goto("/workflow");
+    await expect(page).toHaveURL(/\/case-studies$/);
   });
 
-  test("unknown id is not found", async ({ request }) => {
+  test("navigation has a single CASE_STUDIES entry and no WORKFLOW entry", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator('a[href="/workflow"]')).toHaveCount(0);
+    await expect(
+      page.locator("aside a[href=\"/case-studies\"]", {
+        hasText: "CASE_STUDIES",
+      }),
+    ).toHaveCount(1);
+  });
+
+  test("old case study detail ids are not found", async ({ request }) => {
     expect((await request.get("/case-studies/0xDOESNOTEXIST")).status()).toBe(
       404,
     );
+    expect(
+      (
+        await request.get(
+          "/case-studies/0xA1F2B3C4D5E6F7A8B9C0D1E2F3A4B5C6D7E8F9A0",
+        )
+      ).status(),
+    ).toBe(404);
   });
 });
 
@@ -104,28 +125,13 @@ test.describe("projects", () => {
     for (const title of PROJECTS) {
       await expect(main).toContainText(title);
     }
-    for (const title of CASE_STUDIES) {
+    for (const title of REMOVED_CASE_STUDIES) {
       await expect(main).not.toContainText(title);
     }
     const hrefs = await detailHrefs(page, "/projects");
     expect(hrefs.length).toBe(PROJECTS.length);
     for (const href of hrefs) {
       expect((await request.get(href)).status(), href).toBe(200);
-    }
-  });
-
-  test("case study ids are not reachable under /projects", async ({
-    page,
-    request,
-  }) => {
-    // Ids are shared by data coincidence; only ids that are not Projects must 404.
-    const projectIds = new Set(
-      (await detailHrefs(page, "/projects")).map((h) => h.split("/").pop()),
-    );
-    for (const href of await detailHrefs(page, "/case-studies")) {
-      const id = href.split("/").pop();
-      if (projectIds.has(id)) continue;
-      expect((await request.get(`/projects/${id}`)).status()).toBe(404);
     }
   });
 });

@@ -28,20 +28,14 @@ export const NAV_ITEMS: NavItem[] = [
   {
     href: "/case-studies",
     label: "CASE_STUDIES",
-    icon: "cases",
-    scrambleText: "PAID_NODES",
+    icon: "hub",
+    scrambleText: "AGENT_MESH",
   },
   {
     href: "/projects",
     label: "PROJECTS",
     icon: "account_tree",
     scrambleText: "DATA_NODES",
-  },
-  {
-    href: "/workflow",
-    label: "WORKFLOW",
-    icon: "hub",
-    scrambleText: "AGENT_MESH",
   },
   {
     href: "/testimonials",

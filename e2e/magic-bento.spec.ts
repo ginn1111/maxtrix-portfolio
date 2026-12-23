@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 const ROUTES = [
   { path: "/projects", count: 3 },
-  { path: "/case-studies", count: 7 },
 ];
 
 for (const { path, count } of ROUTES) {

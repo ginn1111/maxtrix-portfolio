@@ -11,7 +11,7 @@ export interface Project {
   previewImage?: string; // Preview screenshot under public/images/
 }
 
-// Work Gin built on his own initiative. Paid work lives in case-studies.ts.
+// Work Gin built on his own initiative.
 export const PROJECTS: Project[] = [
   {
     id: "0xB8C9D0E1F2A3B4C5D6E7F8A9B0C1D2E3F4A5B6",

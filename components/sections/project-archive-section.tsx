@@ -8,8 +8,6 @@ import { useEffect, useSyncExternalStore, type CSSProperties } from "react";
 
 interface ProjectArchiveSectionProps {
   projects: Project[];
-  // Route prefix for detail links: "/projects" or "/case-studies".
-  basePath: string;
 }
 
 // Time is read only on the client after hydration (server snapshot is a
@@ -89,7 +87,6 @@ function ProjectCardContent({ project }: { project: Project }) {
 
 export function ProjectArchiveSection({
   projects,
-  basePath,
 }: ProjectArchiveSectionProps) {
   useEffect(() => {
     const loadGSAP = async () => {
@@ -119,7 +116,7 @@ export function ProjectArchiveSection({
   const items = projects.map((project, i) => ({
     id: project.id,
     colSpan: i === 0 || (lastIsAlone && i === projects.length - 1) ? 2 : 1,
-    href: `${basePath}/${project.id}`,
+    href: `/projects/${project.id}`,
     content: <ProjectCardContent project={project} />,
   }));
 

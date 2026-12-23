@@ -14,14 +14,11 @@ const OPEN_LINK_TIMER_MS = 1500;
 interface ProjectDetailSectionProps {
   project: Project;
   back: { href: string; label: string };
-  // Engagement rows shown above the description, e.g. role and period for a Case Study.
-  facts?: { label: string; value: string }[];
 }
 
 export function ProjectDetailSection({
   project,
   back,
-  facts = [],
 }: ProjectDetailSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isHoveringLink, setIsHoveringLink] = useState(false);
@@ -112,23 +109,6 @@ export function ProjectDetailSection({
           <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary-fixed-dim opacity-50 z-10" />
           <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary-fixed-dim opacity-50 z-10" />
         </div>
-
-        {/* Engagement facts */}
-        {facts.length > 0 && (
-          <section className="mb-8 border border-outline-variant p-6 bg-surface-container-low space-y-3">
-            {facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="flex justify-between gap-4 font-mono text-label-sm"
-              >
-                <span className="text-on-surface-variant">{fact.label}:</span>
-                <span className="text-primary-fixed-dim text-end">
-                  {fact.value}
-                </span>
-              </div>
-            ))}
-          </section>
-        )}
 
         {/* Description / SYSTEM_LOG */}
         <section className="mb-8 border border-outline-variant p-6 bg-surface-container-low">
