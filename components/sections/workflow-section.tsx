@@ -83,10 +83,15 @@ export function WorkflowSection() {
   }
 
   return (
+    <div className="max-w-container-max mx-auto w-full px-5 pb-16 mt-8">
       <section aria-labelledby="wf-title" className="grid gap-8">
         <div className="min-w-0">
           <p className="font-mono text-code-sm text-on-surface-variant mb-4">
+            AGENTIC WORKFLOW
           </p>
+          <h1 id="wf-title" className="text-4xl font-bold">
+            Agentic workflow
+          </h1>
           <p className="mt-4 text-on-surface-variant">
             I own intent and every gate; Hermes runs the rest.
           </p>
