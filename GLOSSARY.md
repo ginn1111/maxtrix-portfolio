@@ -36,6 +36,16 @@ _Avoid_: Log post, update, tweet
 How Gin uses AI in his everyday development work. It is presented as the Case Study page (`/case-studies`; `/workflow` redirects there), and Posts go into the details.
 _Avoid_: AI stack, process, methodology
 
+### Conversation
+
+**Gin's Agent**:
+The site-wide terminal's AI that answers a Client's questions about Gin from what is true about him. A question that matches a preset command gets a fixed answer from the site's data; any other question goes to the agent.
+_Avoid_: Chatbot, assistant, AI, GIN-AGENT
+
+**Brief**:
+Facts Gin writes for Gin's Agent that the site doesn't publish, such as availability or what work he takes on. Anything in it may be repeated to any Client.
+_Avoid_: Profile, bio, knowledge base, system prompt
+
 ### Conversion
 
 **Booking**:

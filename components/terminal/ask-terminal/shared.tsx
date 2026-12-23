@@ -150,6 +150,21 @@ function LineView({ line, hero }: { line: Line; hero: boolean }) {
   return <p className={cls}>{line.text}</p>;
 }
 
+/** Head of the chat: the greeting. */
+function Welcome({ hero }: { hero: boolean }) {
+  return (
+    <p
+      className={cn(
+        "max-w-[60ch] text-on-surface-variant",
+        hero ? "text-sm/6" : "text-xs/5",
+      )}
+    >
+      Welcome, Operator. GIN Portfolio is at your disposal. Navigate the node
+      network to review current projects and system specifications.
+    </p>
+  );
+}
+
 type Block =
   | { kind: "system"; lines: Line[] }
   | { kind: "user"; line: Line }
@@ -246,6 +261,7 @@ export function Output({
         aria-live="polite"
         className="min-h-full flex flex-col gap-2.5 pb-1"
       >
+        <Welcome hero={hero} />
         {blocks.map((b) =>
           b.kind === "user" ? (
             <UserMessage key={b.line.id} line={b.line} />

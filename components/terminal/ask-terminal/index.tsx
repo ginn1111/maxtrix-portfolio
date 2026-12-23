@@ -62,6 +62,8 @@ const subscribeMinimized = (l: () => void) => {
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const noopSubscribe = () => () => {};
+
 let nextId = 0;
 const withIds = (lines: OutLine[]): Line[] =>
   lines.map((l) => ({ ...l, id: nextId++ }));
@@ -101,6 +103,15 @@ export function AskTerminalProvider({
   const docked = Boolean(slot && heroBox);
   const showLauncher = minimized && !slot;
   const mode: Mode = showLauncher ? "min" : docked ? "hero" : "float";
+  // The window stays hidden until its first real spot is known (client state read; on the home
+  // page, the slot measured), then appears there without a transition.
+  const hydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const [placed, setPlaced] = useState(false);
+  if (!placed && hydrated && (pathname !== "/" || docked)) setPlaced(true);
   const unread =
     showLauncher &&
     lines.some(
@@ -144,11 +155,11 @@ export function AskTerminalProvider({
 
   // Mode changes animate. Minimize/restore: the old view already faded out (see `animateOut`),
   // the new one pops in from its corner. Hero ↔ float (route change): FLIP, the window flies
-  // from its last on-screen box to the new one.
+  // from its last on-screen box to the new one. The first placement does not animate.
   const prevMode = useRef<Mode | null>(null);
   useLayoutEffect(() => {
     const el = frameRef.current;
-    if (!el) return;
+    if (!el || !placed) return;
     const from = prevMode.current;
     prevMode.current = mode;
     const next = el.getBoundingClientRect();
@@ -196,7 +207,7 @@ export function AskTerminalProvider({
         },
       },
     );
-  }, [mode]);
+  }, [mode, placed]);
 
   // Keep the "from" box fresh while the hero scrolls with the page.
   useEffect(() => {
@@ -355,6 +366,7 @@ export function AskTerminalProvider({
         style={frameStyle}
         className={cn(
           "z-40",
+          !placed && "invisible",
           mode === "hero"
             ? "absolute z-10 top-[var(--hero-top)] left-[var(--hero-left)] w-[var(--hero-w)] h-[var(--hero-h)]"
             : mode === "float" && floatPos
