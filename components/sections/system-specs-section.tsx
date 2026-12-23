@@ -5,7 +5,6 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { DigitalFlicker } from "../ui/glitch-text";
 import Image from "next/image";
-import { calculateYOE } from "@/lib/yoe";
 
 const skills = [
   "JavaScript",
@@ -42,9 +41,7 @@ const Lanyard = dynamic(() => import("@/components/ui/lanyard"), {
   ssr: false,
 });
 
-// Theme: --surface / --accent from app/globals.css (Lanyard needs literal colours).
-const BADGE_CARD_COLOR = "#112615";
-const BADGE_STRAP_COLOR = "#1ad6b0";
+const BADGE_FRONT = "/images/matrix-badge-front.png";
 
 const subscribeNever = () => () => {};
 let webglSupport: boolean | undefined;
@@ -69,48 +66,31 @@ function PortraitBadge() {
   return (
     <div
       data-testid="portrait"
-      className="aspect-square w-full mb-6 border border-primary-fixed-dim p-2 relative overflow-hidden group"
+      className="aspect-[4/5] w-full mb-6 border border-primary-fixed-dim relative overflow-hidden"
     >
-      {hasWebGL ? (
-        <div
-          role="img"
-          aria-label="Portrait of Gin"
-          className="absolute inset-2"
-        >
-          <Lanyard
-            frontImage="/images/avatar.png"
-            cardColor={BADGE_CARD_COLOR}
-            strapColor={BADGE_STRAP_COLOR}
-          />
-        </div>
-      ) : (
-        <>
-          {/* CRT scanlines overlay */}
-          <div className="absolute inset-0 z-20 pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-fixed-dim/5 to-transparent animate-scan" />
-            <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(0,0,0,0.15)_2px,rgba(0,0,0,0.15)_4px)]" />
-          </div>
-          {/* Glow effect */}
-          <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-primary-fixed-dim/10" />
-          {/* Top gradient */}
-          <div className="absolute inset-0 z-10 bg-primary-fixed-dim/30 opacity-50" />
-          <DigitalFlicker className="absolute inset-0">
-            <Image
-              fill
-              src="/images/avatar.png"
-              alt="Portrait of Gin"
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="object-cover grayscale-100 brightness-75 contrast-90"
+      <DigitalFlicker className="absolute inset-0">
+        {hasWebGL ? (
+          <div role="img" aria-label="Portrait of Gin" className="absolute inset-0">
+            <Lanyard
+              frontImage={BADGE_FRONT}
+              backImage="/images/matrix-badge-back.png"
+              cornerRadius={0}
+              strapColor="#1ad6b0"
+              finish="matte"
+              metal="graphite"
+              className="absolute inset-0"
             />
-          </DigitalFlicker>
-        </>
-      )}
-      {/* Bottom label with glow */}
-      <div className="absolute bottom-4 left-4 font-heading text-primary-fixed-dim text-sm z-20">
-        <span className="relative">
-          <DigitalFlicker>[ +{calculateYOE()}YOE ]</DigitalFlicker>
-        </span>
-      </div>
+          </div>
+        ) : (
+          <Image
+            fill
+            src={BADGE_FRONT}
+            alt="Portrait of Gin"
+            sizes="(min-width: 768px) 300px, 100vw"
+            className="object-contain"
+          />
+        )}
+      </DigitalFlicker>
     </div>
   );
 }

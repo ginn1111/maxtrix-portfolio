@@ -54,7 +54,7 @@ test("AC-12: server-rendered placeholder has the same size as the badge", async 
   expect(ssr.height).toBeCloseTo(live.height, 0);
 });
 
-test("AC-13: with WebGL disabled /specs shows the static avatar", async ({ page }) => {
+test("AC-13: with WebGL disabled /specs shows the static badge", async ({ page }) => {
   await page.addInitScript(NO_WEBGL);
   const errors: string[] = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -62,7 +62,7 @@ test("AC-13: with WebGL disabled /specs shows the static avatar", async ({ page 
   await page.waitForLoadState("networkidle");
   const img = page.getByRole("img", { name: "Portrait of Gin" });
   await expect(img).toBeVisible();
-  await expect(img).toHaveAttribute("src", /avatar/);
+  await expect(img).toHaveAttribute("src", /matrix-badge-front/);
   await expect(page.locator("main canvas")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
