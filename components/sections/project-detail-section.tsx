@@ -1,15 +1,140 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Separator } from "@base-ui/react/separator";
 import type { Project } from "@/data/projects";
 import { Badge } from "../ui/badge";
-import { DigitalFlicker } from "../ui/glitch-text";
+import MagicBento, { type MagicBentoItem } from "../ui/magic-bento";
 import dayjs from "dayjs";
+import Image from "next/image";
 
-const OPEN_LINK_TIMER_MS = 1500;
+// Live MagicBento configuration (gin1111.dev). Colours come from the theme's
+// CSS variables; the grid is one column below 768px from the first render.
+const BENTO_THEME: CSSProperties = {
+  "--mb-surface": "var(--c-bg)",
+  "--mb-edge": "var(--c-border)",
+  "--mb-line": "var(--c-border)",
+  "--mb-ink": "var(--c-text)",
+  "--mb-muted": "var(--c-text-muted)",
+  "--mb-focus": "var(--c-action)",
+  "--mb-pad": "10px",
+} as CSSProperties;
+
+const bentoProps = {
+  radius: 0,
+  gap: 8,
+  theme: "dark",
+  glowColor: "#1ad6b0",
+  enableMagnetism: true,
+  enableTilt: true,
+  enableSpotlight: true,
+  enableBorderGlow: true,
+  textAutoHide: false,
+  singleColumnBelow: 768,
+  style: BENTO_THEME,
+} as const;
+
+const pad2 = (n: number) => n.toString().padStart(2, "0");
+
+function Crosshairs() {
+  return (
+    <>
+      <div className="crosshair crosshair-tl" />
+      <div className="crosshair crosshair-br" />
+    </>
+  );
+}
+
+function Panel({
+  id,
+  title,
+  count,
+  label,
+  children,
+}: {
+  id: string;
+  title: string;
+  count: number;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      className="mb-5 border border-outline-variant bg-surface-container-low"
+      aria-labelledby={id}
+    >
+      <header className="flex items-center justify-between border-b border-outline-variant px-3 py-2">
+        <h2
+          id={id}
+          className="font-heading text-base tracking-widest text-on-surface m-0"
+        >
+          {title}
+        </h2>
+        <span
+          className="font-mono text-xs text-on-surface-variant tabular-nums"
+          aria-label={`${count} ${label}`}
+        >
+          [{pad2(count)}]
+        </span>
+      </header>
+      <div className="p-2">{children}</div>
+    </section>
+  );
+}
+
+function projectLinks(project: Project) {
+  const links: { label: string; href: string }[] = [];
+  if (project.isPublic && project.link)
+    links.push({ label: "LIVE_DEMO", href: project.link });
+  if (project.githubLink)
+    links.push({ label: "GITHUB", href: project.githubLink });
+  return links;
+}
+
+function linkItems(links: { label: string; href: string }[]): MagicBentoItem[] {
+  if (links.length === 0) {
+    return [
+      {
+        id: "denied",
+        content: (
+          <div className="relative flex size-full flex-col items-center justify-center gap-2">
+            <div className="text-primary-fixed-dim font-mono text-code-sm">
+              ACCESS_DENIED
+            </div>
+            <div className="text-[10px] font-mono text-primary-fixed-dim/70">
+              INTERNAL_PROJECT // AUTHORIZATION_REQUIRED
+            </div>
+          </div>
+        ),
+      },
+    ];
+  }
+
+  return links.map(({ label, href }) => ({
+    id: label,
+    href,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    content: (
+      <div className="relative size-full">
+        <Crosshairs />
+        <span className="mb-1 inline-block bg-primary-fixed-dim px-2 py-0.5 font-mono text-[10px] text-background">
+          {label}
+        </span>
+        <div className="flex items-center gap-2 font-mono text-code-sm text-on-surface-variant">
+          <span className="min-w-0 flex-1 truncate">{href}</span>
+          <ArrowUpRight
+            size={16}
+            className="shrink-0 text-primary-fixed-dim"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+    ),
+  }));
+}
 
 interface ProjectDetailSectionProps {
   project: Project;
@@ -21,9 +146,7 @@ export function ProjectDetailSection({
   back,
 }: ProjectDetailSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [isHoveringLink, setIsHoveringLink] = useState(false);
-  const [linkProgress, setLinkProgress] = useState(0);
-  const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const links = projectLinks(project);
 
   useEffect(() => {
     const loadGSAP = async () => {
@@ -45,30 +168,6 @@ export function ProjectDetailSection({
 
     loadGSAP();
   }, []);
-
-  useEffect(() => {
-    if (isHoveringLink && project.link) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setLinkProgress(0);
-      const step = 100 / (OPEN_LINK_TIMER_MS / 50);
-      progressRef.current = setInterval(() => {
-        setLinkProgress((prev) => {
-          if (prev >= 100) {
-            if (progressRef.current) clearInterval(progressRef.current);
-            window.open(project.link, "_blank");
-            return 100;
-          }
-          return prev + step;
-        });
-      }, 50);
-    } else {
-      if (progressRef.current) clearInterval(progressRef.current);
-      setLinkProgress(0);
-    }
-    return () => {
-      if (progressRef.current) clearInterval(progressRef.current);
-    };
-  }, [isHoveringLink, project.link]);
 
   return (
     <div className="relative w-full px-5" ref={sectionRef}>
@@ -99,11 +198,21 @@ export function ProjectDetailSection({
 
         {/* Project Visual Placeholder */}
         <div className="relative mb-8 h-64 w-full overflow-hidden border border-outline-variant bg-surface-container-low crt-fallback crt-flicker">
-          <div className="absolute inset-0 flex items-center justify-center z-10">
-            <div className="text-primary-fixed-dim font-heading text-display-md uppercase tracking-widest crt-color-aberration opacity-40">
-              VISUAL_OUTPUT
+          {project.previewImage ? (
+            <Image
+              src={project.previewImage}
+              alt={project.title}
+              fill
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="object-cover object-top"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center z-10">
+              <div className="text-primary-fixed-dim font-heading text-display-md uppercase tracking-widest crt-color-aberration opacity-40">
+                VISUAL_OUTPUT
+              </div>
             </div>
-          </div>
+          )}
           <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary-fixed-dim opacity-50 z-10" />
           <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary-fixed-dim opacity-50 z-10" />
           <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary-fixed-dim opacity-50 z-10" />
@@ -135,114 +244,48 @@ export function ProjectDetailSection({
           </div>
         </section>
 
-        {/* MODULES/FEATURES */}
-        <section className="mb-8 border border-outline-variant p-6 bg-surface-container-low">
-          <div className="flex items-center gap-2 text-primary-fixed-dim font-mono text-label-md mb-6">
-            <span className="animate-pulse">●</span>
-            MODULES:
-          </div>
-          <ul className="space-y-3">
-            {project.features.map((feature, index) => (
-              <li
-                key={index}
-                className="flex items-start gap-3 text-on-surface-variant font-mono text-body-sm"
-              >
-                <span className="text-primary-fixed-dim mt-0.5">
-                  [{index.toString().padStart(2, "0")}]
-                </span>
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* PROJECT_LINK */}
-        <section className="mb-8 border border-outline-variant p-6 bg-surface-container-low">
-          <div className="flex items-center gap-2 text-primary-fixed-dim font-mono text-label-md mb-4">
-            <span className="animate-pulse">●</span>
-            LINKS:
-          </div>
-          <div className="space-y-3 group/link">
-            {/* Live Demo Link */}
-            {project.isPublic && project.link && (
-              <div
-                className="border border-outline-variant p-4 bg-surface-container-lowest relative overflow-hidden cursor-pointer"
-                onMouseEnter={() => setIsHoveringLink(true)}
-                onMouseLeave={() => setIsHoveringLink(false)}
-              >
-                <div
-                  className="absolute bottom-0 left-0 h-full bg-primary transition-all duration-50"
-                  style={{ width: `${linkProgress}%` }}
-                />
-                <div className="font-mono text-code-sm text-primary-fixed-dim text-center">
-                  {linkProgress >= 100 ? (
-                    <span className="animate-pulse">OPENING_LINK...</span>
-                  ) : (
-                    <Link
-                      target="_blank"
-                      href={project.link}
-                      className="text-on-surface-variant group-hover/link:text-on-primary-container transition-colors flex items-center"
-                    >
-                      [
-                      <DigitalFlicker className="truncate max-w-full">
-                        {project.link}
-                      </DigitalFlicker>
-                      ]
-                    </Link>
-                  )}
+        {/* MODULES */}
+        <Panel
+          id="project-modules-heading"
+          title="MODULES:"
+          count={project.features.length}
+          label="modules"
+        >
+          <MagicBento
+            {...bentoProps}
+            columns={2}
+            rowHeight={84}
+            items={project.features.map((feature, index) => ({
+              id: index,
+              content: (
+                <div className="relative size-full">
+                  <Crosshairs />
+                  <span className="mb-1 inline-block bg-primary-fixed-dim px-2 py-0.5 font-mono text-[10px] text-background tabular-nums">
+                    MOD_{pad2(index + 1)}
+                  </span>
+                  <p className="font-mono text-[11px] text-on-surface-variant leading-snug">
+                    {feature}
+                  </p>
                 </div>
-              </div>
-            )}
+              ),
+            }))}
+          />
+        </Panel>
 
-            {/* GitHub Link */}
-            {project.githubLink && (
-              <div
-                className="border border-outline-variant p-4 bg-surface-container-lowest relative overflow-hidden cursor-pointer"
-                onMouseEnter={() => setIsHoveringLink(true)}
-                onMouseLeave={() => setIsHoveringLink(false)}
-              >
-                <div
-                  className="absolute bottom-0 left-0 h-full bg-primary transition-all duration-50"
-                  style={{ width: `${linkProgress}%` }}
-                />
-                <div className="font-mono text-code-sm text-primary-fixed-dim text-center flex items-center group-hover/link:text-on-primary-container">
-                  {linkProgress >= 100 ? (
-                    <span className="animate-pulse">OPENING_LINK...</span>
-                  ) : (
-                    <Link
-                      target="_blank"
-                      href={project.githubLink}
-                      className="text-on-surface-variant group-hover/link:text-on-primary-container transition-colors truncate min-w-0 flex"
-                    >
-                      [
-                      <DigitalFlicker className="max-w-full truncate">
-                        {project.githubLink}
-                      </DigitalFlicker>
-                      ]
-                    </Link>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Access Denied for internal without links */}
-            {!project.link && !project.githubLink && !project.isPublic && (
-              <div className="border border-outline-variant p-4 bg-surface-container-lowest relative overflow-hidden">
-                <div className="absolute inset-0 bg-surface-container-low/50 z-10" />
-                <div className="relative z-0 flex flex-col items-center gap-2">
-                  <div className="text-primary-fixed-dim font-mono text-code-sm">
-                    <DigitalFlicker>ACCESS_DENIED</DigitalFlicker>
-                  </div>
-                  <div className="text-[10px] font-mono text-primary-fixed-dim/70">
-                    <DigitalFlicker>
-                      INTERNAL_PROJECT // AUTHORIZATION_REQUIRED
-                    </DigitalFlicker>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
+        {/* LINKS */}
+        <Panel
+          id="project-links-heading"
+          title="LINKS:"
+          count={links.length}
+          label="links"
+        >
+          <MagicBento
+            {...bentoProps}
+            columns={1}
+            rowHeight={60}
+            items={linkItems(links)}
+          />
+        </Panel>
 
         {/* Footer Output */}
         <section className="mt-12 border border-outline-variant p-4 font-mono bg-surface-container-low">

@@ -11,14 +11,8 @@ const NAV_LINKS = [
   "/contact",
 ];
 
-const PROJECTS = [
-  "Building Project Management",
-  "Gin-harness",
-  "Freelancer Mobile App",
-];
-
-// Former case study titles: they must not appear anywhere in Projects.
-const REMOVED_CASE_STUDIES = [
+// Paid engagements listed on /projects, as on live gin1111.dev.
+const PAID_PROJECTS = [
   "AIOZ Stream",
   "AIOZ Wallet",
   "AIOZ Global Map",
@@ -26,6 +20,13 @@ const REMOVED_CASE_STUDIES = [
   "Payme Dashboard",
   "Payme Merchant Dashboard",
   "Payme B2C Sites",
+];
+
+const PROJECTS = [
+  ...PAID_PROJECTS,
+  "Building Project Management",
+  "Gin-harness",
+  "Freelancer Mobile App",
 ];
 
 const REMOVED_ROUTES = ["/mdx", "/hub/blog/test-mdx"];
@@ -74,7 +75,7 @@ test.describe("case studies", () => {
     );
     await expect(page.locator("main h2, main figure, main article")).toHaveCount(0);
     await expect(page.locator('main a[href^="/case-studies/"]')).toHaveCount(0);
-    for (const title of REMOVED_CASE_STUDIES) {
+    for (const title of PAID_PROJECTS) {
       await expect(page.locator("body")).not.toContainText(title);
     }
   });
@@ -116,7 +117,7 @@ test.describe("case studies", () => {
 });
 
 test.describe("projects", () => {
-  test("list shows exactly the projects, no case studies", async ({
+  test("list shows exactly the projects", async ({
     page,
     request,
   }) => {
@@ -125,13 +126,13 @@ test.describe("projects", () => {
     for (const title of PROJECTS) {
       await expect(main).toContainText(title);
     }
-    for (const title of REMOVED_CASE_STUDIES) {
-      await expect(main).not.toContainText(title);
-    }
     const hrefs = await detailHrefs(page, "/projects");
     expect(hrefs.length).toBe(PROJECTS.length);
-    for (const href of hrefs) {
-      expect((await request.get(href)).status(), href).toBe(200);
+    const statuses = await Promise.all(
+      hrefs.map(async (href) => [href, (await request.get(href)).status()]),
+    );
+    for (const [href, status] of statuses) {
+      expect(status, String(href)).toBe(200);
     }
   });
 });

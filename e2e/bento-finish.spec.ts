@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const ROUTES = [
-  { path: "/projects", count: 3 },
+  { path: "/projects", count: 10 },
 ];
 
 const cardWidths = (page: Page, path: string) =>
@@ -60,7 +60,7 @@ test.describe("preview images", () => {
 
   test("cards without an image keep the dotted placeholder", async ({ page }) => {
     await page.goto("/projects");
-    await expect(page.locator("main [data-preview-placeholder]")).toHaveCount(3);
-    await expect(page.locator("main img")).toHaveCount(0);
+    await expect(page.locator("main [data-preview-placeholder]")).toHaveCount(5);
+    await expect(page.locator('main img[alt$=" preview"]')).toHaveCount(5);
   });
 });

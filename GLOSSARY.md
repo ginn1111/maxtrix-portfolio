@@ -17,11 +17,11 @@ _Avoid_: Company, workplace
 ### Content
 
 **Case Study**:
-How Gin ships software with agents, shown on the `/case-studies` page under the title "How I ship with agents". The old per-engagement Case Studies are gone; paid work appears under Experiences.
+How Gin ships software with agents, shown on the `/case-studies` page under the title "How I ship with agents". The old per-engagement Case Studies are gone; paid engagements are listed as Projects (as on the live site) and under Experiences.
 _Avoid_: Portfolio item, work, job
 
 **Project**:
-Work Gin built on his own initiative, whether personal or open source. It stays a Project even if it later earns money.
+Work Gin built, listed at `/projects`: paid engagements for a Client or Employer, and work on his own initiative (personal or open source).
 _Avoid_: Side project, repo, demo
 
 **Post**:
