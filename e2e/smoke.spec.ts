@@ -66,15 +66,24 @@ test.describe("navigation", () => {
 });
 
 test.describe("case studies", () => {
-  test("/case-studies shows only the workflow headline", async ({
+  test("/case-studies lists each case study as a card linking to its section", async ({
     page,
   }) => {
     await page.goto("/case-studies");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
-      "How I ship with agents.",
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "CASE_STUDIES.DAT",
     );
-    await expect(page.locator("main h2, main figure, main article")).toHaveCount(0);
-    await expect(page.locator('main a[href^="/case-studies/"]')).toHaveCount(0);
+    const cards = page.getByRole("navigation", { name: "Case studies" }).locator("a");
+    await expect(cards).toHaveCount(2);
+    for (const [id, title] of [
+      ["agentic-workflow", "Agentic workflow"],
+      ["map-performance", "Map performance"],
+    ]) {
+      await page.goto("/case-studies");
+      await page.locator(`a[href="/case-studies/${id}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/case-studies/${id}$`));
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    }
     for (const title of PAID_PROJECTS) {
       await expect(page.locator("body")).not.toContainText(title);
     }

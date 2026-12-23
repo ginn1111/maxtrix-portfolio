@@ -19,7 +19,7 @@ npm run lint   # Run ESLint
 
 - **Next.js 16.2.6** (NOT your typical Next.js - APIs and conventions differ)
 - **App Router** with pages in `app/` directory
-- **Page Structure**: `app/page.tsx` (home), `app/case-studies/` (agentic workflow page, formerly `/workflow`, data in `data/workflow.ts`), `app/projects/` (own work, `data/projects.ts`), `app/experiences/` (`data/experiences.ts`), `app/testimonials/`, `app/hub/` (blog + log), `app/contact/page.tsx`, `app/specs/page.tsx`
+- **Page Structure**: `app/page.tsx` (home), `app/case-studies/` (card index plus one isolated page per case study at `/case-studies/[id]`, data in `data/case-studies.ts`; the agentic workflow study renders `WorkflowSection` from `data/workflow.ts`, formerly `/workflow`), `app/projects/` (own work, `data/projects.ts`), `app/experiences/` (`data/experiences.ts`), `app/testimonials/`, `app/hub/` (blog + log), `app/contact/page.tsx`, `app/specs/page.tsx`
 - **Domain terms**: see `GLOSSARY.md` (Case Study = workflow page, Project, Post vs Dispatch)
 - **Shared Layout**: Components in `app/shared/` (header, footer, sidebar) and `components/layout/`
 - **Sections**: Full-page sections in `components/sections/` (terminal-landing, project-archive, secure-contact, system-specs)

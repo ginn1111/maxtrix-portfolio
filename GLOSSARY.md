@@ -17,7 +17,7 @@ _Avoid_: Company, workplace
 ### Content
 
 **Case Study**:
-How Gin ships software with agents, shown on the `/case-studies` page under the title "How I ship with agents". The old per-engagement Case Studies are gone; paid engagements are listed as Projects (as on the live site) and under Experiences.
+A write-up of one thing from Gin's engineering journey, such as the agentic workflow he built or a performance problem he solved. Each has its own page under `/case-studies/<id>`, listed as cards on `/case-studies`. The old per-engagement Case Studies are gone; paid engagements are listed as Projects (as on the live site) and under Experiences.
 _Avoid_: Portfolio item, work, job
 
 **Project**:
