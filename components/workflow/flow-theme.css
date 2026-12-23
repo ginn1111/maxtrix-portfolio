@@ -1,0 +1,56 @@
+/* React Flow theme overrides: terminal look, read-only graphs. */
+.wf-flow.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: var(--color-outline-variant, #84967e);
+  --xy-edge-stroke-width: 1.5;
+  background: transparent;
+  font-family: var(--font-mono, monospace);
+}
+.wf-flow .react-flow__attribution {
+  display: none;
+}
+.wf-flow .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+  min-width: 1px;
+  min-height: 1px;
+  width: 1px;
+  height: 1px;
+}
+.wf-flow .react-flow__node {
+  cursor: default;
+}
+.wf-flow .react-flow__edge.rejected .react-flow__edge-path {
+  stroke: #ffb000;
+  stroke-dasharray: 5 4;
+}
+.wf-flow .react-flow__edge.lit .react-flow__edge-path {
+  stroke: var(--color-primary-fixed-dim, #00ff41);
+}
+.wf-node {
+  width: 100%;
+  border: 1px solid var(--color-outline-variant, #3b4b37);
+  background: var(--color-surface, #131313);
+  color: var(--color-on-surface-variant, #b9ccb2);
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.35;
+  opacity: 0.6;
+  overflow-wrap: anywhere;
+  transition: opacity 150ms;
+}
+.wf-node[data-lit="true"] {
+  opacity: 1;
+  border-color: var(--color-primary-fixed-dim, #00ff41);
+  color: var(--color-primary-fixed-dim, #00ff41);
+}
+.wf-node b {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-node {
+    transition: none;
+  }
+}
