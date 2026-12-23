@@ -29,9 +29,7 @@ test("AC-29: repeats are aria-hidden, names exposed once, YOE unchanged", async 
   await expect(
     strip.getByRole("listitem").filter({ hasText: first }),
   ).toHaveCount(1);
-  await expect(strip.getByTestId("chip").first().locator("span")).toHaveText(
-    first.slice(0, 2).toUpperCase(),
-  );
+  await expect(strip.getByTestId("chip").first().locator("svg")).toBeVisible();
 });
 
 test("AC-29: reduced motion is static, wraps, every chip visible", async ({

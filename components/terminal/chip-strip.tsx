@@ -1,7 +1,9 @@
+import { TechLogo } from "./tech-logo";
 import { cn } from "@/lib/utils";
 
 const COPIES = 2;
 
+// Marquee of tech logos + names with faded edges; pauses on hover.
 export function ChipStrip({
   items,
   className,
@@ -12,16 +14,19 @@ export function ChipStrip({
   return (
     <div
       data-testid="chip-strip"
-      className={cn("overflow-hidden motion-reduce:overflow-visible", className)}
+      className={cn(
+        "overflow-hidden border-t border-outline-variant pt-4 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-visible motion-reduce:[mask-image:none]",
+        className,
+      )}
     >
-      <div className="chip-strip-track flex w-max gap-2 motion-reduce:w-auto motion-reduce:block">
+      <div className="chip-strip-track flex w-max motion-reduce:w-auto">
         {Array.from({ length: COPIES }, (_, copy) => (
           <ul
             key={copy}
             aria-hidden={copy > 0 ? true : undefined}
             data-chip-copy={copy}
             className={cn(
-              "flex shrink-0 gap-2 motion-reduce:shrink motion-reduce:flex-wrap",
+              "flex shrink-0 items-center gap-8 pr-8 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-y-3 motion-reduce:pr-0",
               copy > 0 && "motion-reduce:hidden",
             )}
           >
@@ -29,15 +34,10 @@ export function ChipStrip({
               <li
                 key={t}
                 data-testid={copy === 0 ? "chip" : undefined}
-                className="flex shrink-0 items-center gap-2 border border-primary-dim bg-surface-container-low px-3 py-2 font-mono text-code-sm text-primary-fixed-dim"
+                className="flex shrink-0 items-center gap-2 font-mono text-code-sm text-on-surface-variant transition-all hover:scale-110 hover:text-primary-fixed-dim"
               >
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-5 items-center justify-center border border-primary-dim text-[10px] leading-none"
-                >
-                  {t.slice(0, 2).toUpperCase()}
-                </span>
-                {t}
+                <TechLogo name={t} />
+                {t.replace(/\s*\(.*\)$/, "")}
               </li>
             ))}
           </ul>
