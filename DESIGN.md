@@ -64,11 +64,11 @@ Access Cyan is precious: use it at most twice per screen, for actions and active
 
 | Role | Stack | Notes |
 |---|---|---|
-| Display, headings, labels, IDs, logs, status | `"EnvyCodeR Nerd Font", EnvyCodeR, SFMono-Regular, Menlo, monospace` | Mono terminal voice |
-| Body/explanatory copy | `"Trebuchet MS", "Segoe UI", system-ui, sans-serif` | Human counterweight |
-| Data marks/mono | `"EnvyCodeR Nerd Font Mono", EnvyCodeR, SFMono-Regular, Menlo, monospace` | IDs, metrics, paths |
+| Display, headings, labels, IDs, logs, status | `"Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, monospace` | Mono terminal voice |
+| Body/explanatory copy | `"Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, monospace` | Same family as headings |
+| Data marks/mono | `"Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, monospace` | IDs, metrics, paths |
 
-Source specimen scale: display-xl 40px, display-md 24px, body 16px, mono 14px, labels 11–12px uppercase and tracked. Display and body are intentionally different families.
+Source specimen scale: display-xl 40px, display-md 24px, body 16px, mono 14px, labels 11–12px uppercase and tracked. One family (Ioskeley Mono) is used for every role.
 
 ## 4. Spacing and Shape
 
@@ -141,7 +141,7 @@ This section is an evidence-based comparison against the repository at the time 
 ### Aligned
 
 - The code uses the core registered dark palette for `--bg`, `--fg`, `--muted`, `--border`, and `--accent`.
-- EnvyCodeR Nerd Font Mono is bundled and used throughout the current application.
+- Ioskeley Mono (WOFF2, `public/fonts/`) is bundled and used for every text role.
 - CRT scanlines, flicker/blink utilities, reduced-motion handling, square border styling, 44px-class controls, and dot-leader data rows are already represented.
 - The desktop navigation is a fixed left rail and the app prevents horizontal overflow.
 

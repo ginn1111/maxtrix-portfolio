@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "EnvyCodeR Nerd Font Mono";
-  src: url("/fonts/envy-code-r-nerd-font-mono-regular.ttf") format("truetype");
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "EnvyCodeR Nerd Font Mono";
-  src: url("/fonts/envy-code-r-nerd-font-mono-bold.ttf") format("truetype");
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "EnvyCodeR Nerd Font Mono";
-  src: url("/fonts/envy-code-r-nerd-font-mono-italic.ttf") format("truetype");
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-BoldItalic.woff2") format("woff2");
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -74,11 +82,11 @@
   --maxw: 56rem;
   --ctrl-h: 44px;
   --font-family-heading:
-    "EnvyCodeR Nerd Font Mono", ui-monospace, "SFMono-Regular", monospace;
+    "Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-family-body:
-    "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    "Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-family-mono:
-    "EnvyCodeR Nerd Font Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    "Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 /* On-palette light inversion (DESIGN.md §1 light kit) */
@@ -119,7 +127,7 @@
 }
 
 @theme {
-  --font-mono: "EnvyCodeR Nerd Font Mono", "SFMono-Regular", Menlo, monospace;
+  --font-mono: "Ioskeley Mono", "SFMono-Regular", Menlo, monospace;
   --color-primary: var(--c-action);
   --color-primary-foreground: var(--on-action);
   --color-primary-dim: var(--c-action);
@@ -159,6 +167,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-family-body);
+  letter-spacing: -0.05em;
   overflow-x: hidden;
 }
 
