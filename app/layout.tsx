@@ -1,4 +1,5 @@
 import { AppLayout } from "@/app/shared";
+import TargetCursor from "@/components/ui/target-cursor";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -23,6 +24,14 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <AppLayout>{children}</AppLayout>
+        <TargetCursor
+          targetSelector="a[href], button:enabled, summary, [role='button'], [role='tab'], .cursor-target"
+          cursorColor="var(--accent)"
+          cursorColorOnTarget="var(--accent-2)"
+          blendMode="normal"
+          matchRadius={false}
+          thickness={2}
+        />
       </body>
     </html>
   );
