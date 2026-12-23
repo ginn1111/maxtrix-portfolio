@@ -36,7 +36,7 @@ export function TestimonialDeck({ items }: { items: Testimonial[] }) {
     <div
       ref={container}
       data-testid="testimonial-deck"
-      className="fill-page relative w-full h-full min-h-[34rem] flex-1 overflow-clip"
+      className="fill-page relative w-full h-full min-h-[34rem] flex-1"
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
