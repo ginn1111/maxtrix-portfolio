@@ -1,5 +1,6 @@
 "use client";
 
+import { AskTerminalProvider } from "@/components/terminal/ask-terminal";
 import LetterGlitch from "@/components/ui/letter-glitch";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -21,14 +22,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           centerFade={0.6}
         />
       </div>
-      <Sidebar />
-      <Header />
-      <main className="md:ml-[var(--rail)] md:pt-8 py-14 px-margin min-h-screen flex flex-col items-center relative @container">
-        <div className="w-full max-w-[var(--maxw)] flex flex-col items-center has-[>.fill-page]:flex-1">
-          {children}
-        </div>
-      </main>
-      <Footer />
+      <AskTerminalProvider>
+        <Sidebar />
+        <Header />
+        <main className="md:ml-[var(--rail)] md:pt-8 py-14 px-margin min-h-screen flex flex-col items-center relative @container">
+          <div className="w-full max-w-[var(--maxw)] flex flex-col items-center has-[>.fill-page]:flex-1">
+            {children}
+          </div>
+        </main>
+        <Footer />
+      </AskTerminalProvider>
     </div>
   );
 }
